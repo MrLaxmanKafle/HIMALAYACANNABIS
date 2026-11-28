@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { specsFor } from "@/lib/specs";
 import type { LandingPage } from "@/lib/landing";
 
@@ -23,10 +24,22 @@ export default function SpecSheet({ page }: { page: LandingPage }) {
         </div>
 
         <p className="mt-4 max-w-2xl leading-relaxed text-ink-2">
-          The figures below describe hemp seed oil as a class, drawn from the
-          published compositional literature. They are what you need to decide
-          whether to request a sample. The measured values for what you actually
-          receive sit on that lot&rsquo;s certificate of analysis.
+          The figures below are typical for this kind of product, drawn from
+          published literature. They are what you need to decide whether to
+          request a sample. The measured values for what you actually receive
+          sit on that lot&rsquo;s certificate of analysis.
+        </p>
+
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-3">
+          Before you compare suppliers:{" "}
+          <Link href="/hemp-certificate-of-analysis/" className="font-semibold text-marigold hover:text-ink">
+            how to read a certificate of analysis
+          </Link>{" "}
+          and{" "}
+          <Link href="/heavy-metals-in-hemp/" className="font-semibold text-marigold hover:text-ink">
+            why hemp is tested for heavy metals
+          </Link>
+          .
         </p>
 
         <div className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">

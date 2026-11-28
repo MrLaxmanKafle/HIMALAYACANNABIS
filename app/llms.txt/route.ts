@@ -35,6 +35,10 @@ Key facts:
 - [Nepal Cannabis Law Tracker](${base}/nepal-cannabis-tracker/): Current status of cannabis/hemp regulation in Nepal — federal law, Gandaki act, licensing gates, unresolved questions. Maintained reference.
 - [Nepal Cannabis News](${base}/nepal-cannabis-news/): Dated, sourced entries on each regulatory development; RSS at ${base}/nepal-cannabis-news/feed.xml
 - [Supreme Court cannabis order, explained](${base}/supreme-court-cannabis-order/): What the 2026 mandamus requires, what it excludes, the three-month deadline and its uncertainty
+- [Heavy metals in hemp](${base}/heavy-metals-in-hemp/): Why hemp takes up cadmium, lead, arsenic and mercury; published reference limits; how to check a supplier
+- [How to read a hemp certificate of analysis](${base}/hemp-certificate-of-analysis/): COA panels, units, EU THC limits for hemp seed foods in mg/kg, red flags
+- [Nepali landrace cannabis](${base}/himalayan-landrace-cannabis/): History of cannabis in Nepal, the 1973 licence cancellation, why landraces are not industrial hemp
+- [Press & media kit](${base}/press/): Company facts, boilerplate, logo files, citable pages
 - [Compliance](${base}/compliance/): Licensing commitments and Nepal's legal framework
 - [FAQ](${base}/faq/): Common questions about legality, products, and supply
 - [Press & Media](${base}/press/): Boilerplate, company facts, and media contact

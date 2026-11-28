@@ -58,6 +58,26 @@ export default function LearnPage() {
         lede="Plain-language, compliance-first guides to the plant, the law, and the industry — from the people building Nepal's licensed hemp sector."
       />
 
+      <section className="mx-auto max-w-3xl px-5 pt-10">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-marigold">
+          Reference guides
+        </h2>
+        <ul className="mt-4 divide-y divide-line border-y border-line">
+          {[
+            { href: "/supreme-court-cannabis-order/", label: "The Supreme Court's cannabis order, explained" },
+            { href: "/heavy-metals-in-hemp/", label: "Heavy metals in hemp: why it happens and how to check a supplier" },
+            { href: "/hemp-certificate-of-analysis/", label: "How to read a hemp certificate of analysis" },
+            { href: "/himalayan-landrace-cannabis/", label: "Nepali landrace cannabis: the plant's history in the Himalaya" },
+          ].map((g) => (
+            <li key={g.href}>
+              <Link href={g.href} className="block py-4 font-semibold hover:text-marigold">
+                {g.label} →
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="mx-auto max-w-3xl px-5 py-10">
         <div className="divide-y divide-line border-y border-line">
           {articles.map((a) => (

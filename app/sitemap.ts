@@ -4,6 +4,7 @@ import { landingPages } from "@/lib/landing";
 import { trackerUpdated } from "@/lib/tracker";
 import { newsUpdated } from "@/lib/news";
 import { orderUpdated } from "@/lib/court-order";
+import { guides } from "@/lib/guides";
 
 export const dynamic = "force-static";
 
@@ -36,7 +37,7 @@ const staticRoutes: Entry[] = [
   { path: "/compliance", lastmod: CONTENT_UPDATED, priority: 0.7 },
   { path: "/contact", lastmod: CONTENT_UPDATED, priority: 0.6 },
   { path: "/faq", lastmod: CONTENT_UPDATED, priority: 0.7 },
-  { path: "/press", lastmod: CONTENT_UPDATED, priority: 0.5 },
+  { path: "/press", lastmod: "2026-11-28", priority: 0.6 },
   { path: "/privacy", lastmod: CONTENT_UPDATED, priority: 0.3 },
   { path: "/terms", lastmod: CONTENT_UPDATED, priority: 0.3 },
 ];
@@ -50,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       // Lines available or in development rank ahead of licence-gated concepts.
       priority: p.status === "available" ? 0.8 : p.status === "in-development" ? 0.7 : 0.6,
     })),
+    ...guides.map((g) => ({ path: `/${g.slug}`, lastmod: g.updated, priority: 0.8 })),
     // Articles carry their own real publication date.
     ...articles.map((a) => ({
       path: `/learn/${a.slug}`,
