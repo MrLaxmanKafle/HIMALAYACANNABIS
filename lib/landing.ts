@@ -102,9 +102,9 @@ export const landingPages: LandingPage[] = [
       "natural fabric Nepal export",
     ],
     lede: "Nepal has woven hemp for centuries — the far-western hills never stopped. We are bringing that heritage to scale: fibre, yarn, and cloth from licensed Himalayan cultivation, for brands that want a textile with a true story.",
-    status: "in-development",
+    status: "available",
     statusNote:
-      "In development. Fibre cultivation proceeds under licence; we are building weaver partnerships and taking wholesale interest now.",
+      "Raw hemp fibre available now for wholesale and export. Yarn and woven cloth are supplied through weaver partners — ask for current capacity when you request a quote.",
     sections: [
       {
         h: "A living textile tradition",
@@ -159,9 +159,9 @@ export const landingPages: LandingPage[] = [
       "cannabis seeds Nepal licensed",
     ],
     lede: "Bhango has fed Himalayan kitchens for generations — a complete protein the hills already know. We supply food-grade seed to kitchens and brands, and research-backed cultivation seed to licensed growers.",
-    status: "in-development",
+    status: "available",
     statusNote:
-      "Food-grade seed line in development. Cultivation seed is supplied only to licensed growers, as required by prevailing law.",
+      "Available now. Food-grade bhango in bulk for wholesale and export — request a quote for pricing, minimum order and lead time. Cultivation seed is supplied only to licensed growers, as required by prevailing law.",
     sections: [
       {
         h: "Food-grade bhango",
@@ -467,9 +467,9 @@ export const landingPages: LandingPage[] = [
       "hemp importer",
     ],
     lede: "For importers, Nepal offers what commodity origins cannot: Himalayan provenance, craft heritage, and a compliance-first supply chain being built from the ground up. One partner, export-ready.",
-    status: "in-development",
+    status: "available",
     statusNote:
-      "In development. Export operations follow licensed production; import partnerships are being formed now.",
+      "Exporting now: raw hemp seed and fibre for buyers in India, China and beyond. We supply licence and origin documents; the destination country's import permits sit with the buyer.",
     sections: [
       {
         h: "What importers get from Nepal",
@@ -748,9 +748,9 @@ export const landingPages: LandingPage[] = [
       "sustainable fibre Nepal",
     ],
     lede: "Long before any cannabis licence, Nepal's hills were already growing fibre worth processing — allo (Himalayan nettle), banana stem, and jute. We are building the decortication, cottonising, and spinning capacity to turn household fibre into wholesale-grade yarn, starting now, with no cannabis licence required.",
-    status: "in-development",
+    status: "available",
     statusNote:
-      "In development. Allo, banana, and jute are uncontrolled natural fibres — this line requires no cannabis cultivation licence and proceeds independently of licensed hemp cultivation.",
+      "Available now. Allo, banana, and jute are uncontrolled natural fibres — request a quote for grades, pricing and lead time. This line needs no cannabis licence.",
     sections: [
       {
         h: "Why start here",

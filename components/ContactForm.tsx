@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { company } from "@/lib/company";
+import { LeadSubmitButton, useLeadSubmit } from "@/components/LeadSubmit";
 
 const inquiryTypes = [
   "Wholesale supply",
@@ -22,6 +22,7 @@ const inputClass =
 
 export default function ContactForm() {
   const [type, setType] = useState(inquiryTypes[0]);
+  const { state, send } = useLeadSubmit();
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,16 +36,17 @@ export default function ContactForm() {
       "",
       `${data.get("message")}`,
     ].join("\n");
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+    send(
+      { subject, body, name: String(data.get("name") ?? ""), email: String(data.get("email") ?? "") },
+      e.currentTarget
+    );
   }
 
   return (
     <form onSubmit={handleSubmit} className="border-t border-line pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
       <h2 className="text-2xl font-bold">Send an inquiry</h2>
       <p className="mt-1 text-sm text-ink-3">
-        This opens your email client with the details pre-filled.
+        We reply to every inquiry within two working days.
       </p>
 
       <div className="mt-8 space-y-5">
@@ -81,12 +83,7 @@ export default function ContactForm() {
           <textarea required name="message" rows={5} className={inputClass} />
         </label>
 
-        <button
-          type="submit"
-          className="w-full rounded-full bg-marigold px-6 py-3 font-semibold text-ground transition-colors hover:bg-ink"
-        >
-          Compose email
-        </button>
+        <LeadSubmitButton state={state} label="Send inquiry" />
       </div>
     </form>
   );

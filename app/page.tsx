@@ -111,12 +111,14 @@ export default function HomePage() {
                 </span>
                 <span
                   className={`text-xs font-semibold uppercase tracking-[0.14em] ${
-                    cat.status === "in-development" ? "text-leaf" : "text-ink-3"
+                    cat.status === "planned" ? "text-ink-3" : "text-leaf"
                   }`}
                 >
-                  {cat.status === "in-development"
-                    ? "In development"
-                    : "Planned"}
+                  {cat.status === "available"
+                    ? "Taking orders"
+                    : cat.status === "in-development"
+                      ? "In development"
+                      : "Planned"}
                 </span>
               </Link>
             </li>

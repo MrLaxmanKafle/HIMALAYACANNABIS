@@ -17,6 +17,10 @@ Key facts:
 - Founded: ${company.foundingDate}
 - Contact: ${company.email}
 - Product lines: ${productCategories.map((c) => c.name).join(", ")}
+- Available to order now (wholesale and export, quoted per request at ${base}/quote/): ${landingPages
+    .filter((p) => p.status === "available" && p.category !== "land" && p.category !== "service")
+    .map((p) => p.h1)
+    .join("; ")}
 - Industry services: ${services.map((s) => s.name).join(", ")}
 - Recreational cannabis remains illegal in Nepal; only licensed medical and industrial activity is contemplated by law.
 

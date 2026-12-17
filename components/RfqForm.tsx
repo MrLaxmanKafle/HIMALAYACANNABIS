@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { company } from "@/lib/company";
+import { LeadSubmitButton, useLeadSubmit } from "@/components/LeadSubmit";
 import { landingPages } from "@/lib/landing";
 
 const countries = [
@@ -38,6 +38,7 @@ export default function RfqForm() {
   const [country, setCountry] = useState(countries[0]);
   const [timeline, setTimeline] = useState(timelines[0]);
   const [volumeUnit, setVolumeUnit] = useState(volumeUnits[0]);
+  const { state, send } = useLeadSubmit();
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -58,18 +59,18 @@ export default function RfqForm() {
       "Additional specs or notes:",
       `${data.get("notes") || "—"}`,
     ].join("\n");
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+    send(
+      { subject, body, name: String(data.get("name") ?? ""), email: String(data.get("email") ?? "") },
+      e.currentTarget
+    );
   }
 
   return (
     <form onSubmit={handleSubmit} className="rounded-2xl border border-line bg-ground-2 p-8">
       <h2 className="text-2xl font-bold">Request a quote</h2>
       <p className="mt-1 text-sm text-ink-3">
-        Tell us what you need — this opens your email client with a structured
-        request pre-filled, so we can respond with real answers rather than
-        back-and-forth questions.
+        Tell us what you need and we&apos;ll come back with pricing, specs and
+        availability — usually within two working days.
       </p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
@@ -143,17 +144,12 @@ export default function RfqForm() {
         </label>
       </div>
 
-      <button
-        type="submit"
-        className="mt-8 w-full rounded-full bg-marigold px-6 py-3 font-semibold text-ground transition-colors hover:bg-ink sm:w-auto"
-      >
-        Compose RFQ email
-      </button>
+      <LeadSubmitButton state={state} label="Send request" className="mt-8" />
 
       <p className="mt-6 text-xs leading-relaxed text-ink-3">
         This is a request for information and pricing, not a purchase order or
-        binding commitment on either side. Several of our lines are still
-        pre-licence or pre-production — we&apos;ll tell you plainly where each
+        binding commitment on either side. Some of our lines are still
+        pre-production — we&apos;ll tell you plainly where each
         product actually stands when we reply.
       </p>
     </form>
