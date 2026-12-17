@@ -10,6 +10,26 @@ export const company = {
   registrationNumber: "396894/83/84",
   registrationAuthority: "Office of the Company Registrar, Government of Nepal",
   email: "info@himalayacannabis.com",
+  /**
+   * WhatsApp number in international format, digits only (e.g. "9779800000000").
+   * Empty hides every WhatsApp button on the site.
+   */
+  whatsapp: "",
+  /**
+   * Web3Forms access key (web3forms.com — free; the key is public by design and
+   * only lets visitors send to the inbox it was created for). With a key, every
+   * form on the site submits straight to that inbox. Empty = forms fall back to
+   * opening the visitor's email app, as before.
+   */
+  formsAccessKey: "",
+  /**
+   * Search-engine ownership tokens: the content="…" value of the HTML-tag
+   * verification method in Google Search Console and Bing Webmaster Tools.
+   */
+  searchVerification: {
+    google: "",
+    bing: "",
+  },
   natureOfBusiness:
     "Cultivation, processing, and manufacturing of medical and industrial cannabis (hemp) and related products.",
   knowsAbout: [
@@ -31,7 +51,7 @@ export type ProductCategory = {
   nameNepali?: string;
   summary: string;
   items: string[];
-  status: "in-development" | "planned";
+  status: "available" | "in-development" | "planned";
 };
 
 export const productCategories: ProductCategory[] = [
@@ -41,7 +61,7 @@ export const productCategories: ProductCategory[] = [
     summary:
       "Fibre, yarn, and cloth spun from Himalayan industrial hemp — durable, breathable, and fully traceable from field to fabric.",
     items: ["Raw hemp fibre", "Hemp yarn", "Woven hemp cloth", "Hemp bags & accessories"],
-    status: "in-development",
+    status: "available",
   },
   {
     slug: "seed-food",
@@ -50,7 +70,7 @@ export const productCategories: ProductCategory[] = [
     summary:
       "Hemp seed (bhango) has been part of Himalayan kitchens for generations. We package it to modern food-safety standards.",
     items: ["Whole hemp seed", "Hemp seed oil (cold-pressed)", "Hemp seed powder & flour", "Hemp food products"],
-    status: "in-development",
+    status: "available",
   },
   {
     slug: "cbd-wellness",

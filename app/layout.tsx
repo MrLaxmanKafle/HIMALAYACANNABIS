@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { company } from "@/lib/company";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://himalayacannabis.com"),
@@ -43,6 +44,14 @@ export const metadata: Metadata = {
       "Medical and industrial hemp from the Himalayan regions of Nepal, built licence by licence. No recreational sales.",
   },
   robots: { index: true, follow: true },
+  // Ownership tokens for Google Search Console / Bing Webmaster Tools. Each tag
+  // is only emitted once its token is filled in lib/company.ts.
+  verification: {
+    ...(company.searchVerification.google && { google: company.searchVerification.google }),
+    ...(company.searchVerification.bing && {
+      other: { "msvalidate.01": company.searchVerification.bing },
+    }),
+  },
 };
 
 const organizationJsonLd = {
@@ -71,10 +80,11 @@ const organizationJsonLd = {
         addressRegion: "Bagmati Province",
         addressCountry: "NP",
       },
-      areaServed: {
-        "@type": "Country",
-        name: "Nepal",
-      },
+      areaServed: [
+        { "@type": "Country", name: "Nepal" },
+        { "@type": "Country", name: "India" },
+        { "@type": "Country", name: "China" },
+      ],
       knowsAbout: company.knowsAbout,
       knowsLanguage: ["en", "ne"],
     },
@@ -105,6 +115,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );

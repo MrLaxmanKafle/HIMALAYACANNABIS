@@ -43,3 +43,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Tell Bing (and other IndexNow engines: Yandex, Seznam, Naver) which URLs
+      # exist, right after each deploy, so new and changed pages are crawled
+      # within hours instead of weeks. The key file is public/c4cd660f8b2ef53b3ab28fb6cccf2589.txt.
+      # Google does not use IndexNow; it reads the sitemap submitted in Search Console.
+      - name: Ping IndexNow
+        continue-on-error: true
+        run: |
+          sleep 30
+          urls=$(curl -fsSL https://himalayacannabis.com/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed -e 's#<loc>##' -e 's#</loc>##' | head -10000)
+          [ -n "$urls" ] || { echo "sitemap empty or unreachable"; exit 0; }
+          json=$(printf '%s\n' "$urls" | jq -R . | jq -s '{host:"himalayacannabis.com",key:"c4cd660f8b2ef53b3ab28fb6cccf2589",keyLocation:"https://himalayacannabis.com/c4cd660f8b2ef53b3ab28fb6cccf2589.txt",urlList:.}')
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" -d "$json"

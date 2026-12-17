@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { company } from "@/lib/company";
+import { LeadSubmitButton, useLeadSubmit } from "@/components/LeadSubmit";
 
 const investorTypes = [
   "Individual / angel",
@@ -27,6 +27,7 @@ const inputClass =
 export default function InvestorInterestForm() {
   const [investorType, setInvestorType] = useState(investorTypes[0]);
   const [range, setRange] = useState(rangeOptions[0]);
+  const { state, send } = useLeadSubmit();
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -41,9 +42,10 @@ export default function InvestorInterestForm() {
       "",
       `${data.get("message")}`,
     ].join("\n");
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+    send(
+      { subject, body, name: String(data.get("name") ?? ""), email: String(data.get("email") ?? "") },
+      e.currentTarget
+    );
   }
 
   return (
@@ -51,8 +53,8 @@ export default function InvestorInterestForm() {
       <h2 className="text-2xl font-bold">Register funding interest</h2>
       <p className="mt-1 text-sm text-ink-3">
         This is an expression of interest, not a share purchase or a binding
-        commitment of any kind — it opens your email client with the details
-        pre-filled, addressed to us directly.
+        commitment of any kind; it comes to us directly and we reply
+        personally.
       </p>
 
       <div className="mt-8 space-y-5">
@@ -106,12 +108,7 @@ export default function InvestorInterestForm() {
           <textarea required name="message" rows={4} className={inputClass} />
         </label>
 
-        <button
-          type="submit"
-          className="w-full rounded-full bg-marigold px-6 py-3 font-semibold text-ground transition-colors hover:bg-ink"
-        >
-          Compose email
-        </button>
+        <LeadSubmitButton state={state} label="Register interest" />
 
         <p className="text-xs leading-relaxed text-ink-3">
           Submitting this form is not an offer, solicitation, or sale of any
