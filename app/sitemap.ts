@@ -13,7 +13,7 @@ const base = "https://himalayacannabis.com";
 // Real content-change dates. Google ignores (and distrusts) a sitemap whose
 // lastmod is "now" on every URL at every build, so these are set by hand when
 // the underlying content actually changes — not stamped from build time.
-const CONTENT_UPDATED = "2026-08-13";
+const CONTENT_UPDATED = "2026-12-17";
 
 type Entry = { path: string; lastmod: string; priority: number };
 

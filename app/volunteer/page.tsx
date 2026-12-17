@@ -7,7 +7,7 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Volunteer & Work-Exchange",
   description:
-    "Work-exchange placements on a licensed Himalayan hemp farm, hospitality apprenticeships, and programmes for universities, companies, and nonprofits.",
+    "Work-exchange placements on a Himalayan hemp farm, hospitality apprenticeships, and programmes for universities, companies, and nonprofits.",
   keywords: [
     "volunteer Nepal farm",
     "work exchange Nepal",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Volunteer & Work-Exchange — Himalaya Cannabis",
     description:
-      "Work-exchange placements on a licensed Himalayan hemp farm, hospitality apprenticeships, and programmes for universities, companies, and nonprofits.",
+      "Work-exchange placements on a Himalayan hemp farm, hospitality apprenticeships, and programmes for universities, companies, and nonprofits.",
     url: "https://himalayacannabis.com/volunteer",
     type: "website",
     images: [
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Volunteer & Work-Exchange — Himalaya Cannabis",
     description:
-      "Work-exchange placements on a licensed Himalayan hemp farm, hospitality apprenticeships, and programmes for universities, companies, and nonprofits.",
+      "Work-exchange placements on a Himalayan hemp farm, hospitality apprenticeships, and programmes for universities, companies, and nonprofits.",
     images: ["https://himalayacannabis.com/volunteer/opengraph-image.png"],
   },
   alternates: { canonical: "/volunteer" },
@@ -121,7 +121,7 @@ export default function VolunteerPage() {
 
       <PageHero
         title="Volunteer & Work-Exchange"
-        lede="Real work, real skills, real mountains — work-exchange placements on a licensed Himalayan hemp farm, hospitality apprenticeships at our planned Wellness Valley, and structured programmes for universities, companies, and nonprofits."
+        lede="Real work, real skills, real mountains — work-exchange placements on a Himalayan hemp farm, hospitality apprenticeships at our planned Wellness Valley, and structured programmes for universities, companies, and nonprofits."
       />
 
       <section className="mx-auto max-w-6xl px-5 py-8">

@@ -7,7 +7,7 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Hemp Products Nepal — Textiles, Oil & CBD",
   description:
-    "Hemp textiles and fibre, hemp seed foods (bhango), CBD and wellness products, ayurvedic formulations, and hemp cosmetics — lab-tested and produced under licence in Nepal.",
+    "Hemp textiles and fibre, hemp seed foods (bhango), CBD and wellness products, ayurvedic formulations, and hemp cosmetics — produced under licence in Nepal, with laboratory testing of every lot.",
   keywords: [
     "hemp products Nepal",
     "buy hemp products Nepal",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Hemp Products Nepal — Himalaya Cannabis",
     description:
-      "Hemp textiles and fibre, hemp seed foods (bhango), CBD and wellness products, ayurvedic formulations, and hemp cosmetics — lab-tested and produced under licence in Nepal.",
+      "Hemp textiles and fibre, hemp seed foods (bhango), CBD and wellness products, ayurvedic formulations, and hemp cosmetics — produced under licence in Nepal, with laboratory testing of every lot.",
     url: "https://himalayacannabis.com/products",
     type: "website",
     images: [
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Hemp Products Nepal — Himalaya Cannabis",
     description:
-      "Hemp textiles and fibre, hemp seed foods (bhango), CBD and wellness products, ayurvedic formulations, and hemp cosmetics — lab-tested and produced under licence in Nepal.",
+      "Hemp textiles and fibre, hemp seed foods (bhango), CBD and wellness products, ayurvedic formulations, and hemp cosmetics — produced under licence in Nepal, with laboratory testing of every lot.",
     images: ["https://himalayacannabis.com/products/opengraph-image.png"],
   },
   alternates: { canonical: "/products" },
@@ -123,7 +123,7 @@ export default function ProductsPage() {
 
       <PageHero
         title="Our Products"
-        lede="Every line below is built on licensed cultivation and certified laboratory testing. Categories marked planned launch as the corresponding licences are obtained."
+        lede="Every line below is built for licensed cultivation and certified laboratory testing. Each category shows where it actually stands; those marked planned launch as the corresponding licences are obtained."
       />
 
       <section className="mx-auto max-w-6xl px-5 py-8">
