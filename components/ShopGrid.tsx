@@ -5,6 +5,8 @@ import Link from "next/link";
 import { withSlash } from "@/lib/href";
 import { landingPages, type LandingCategory } from "@/lib/landing";
 import { productCategories } from "@/lib/nav";
+import { photoFor, photoSrc, photoSrcSet } from "@/lib/images";
+import { priceLine } from "@/lib/pricing";
 
 const STATUS_LABEL: Record<string, string> = {
   available: "Available",
@@ -13,21 +15,18 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 const STATUS_CLASS: Record<string, string> = {
-  available: "border-leaf/60 bg-leaf/10 text-leaf",
-  "in-development": "border-marigold/50 bg-marigold/10 text-marigold",
-  planned: "border-line text-ink-3",
+  available: "border-leaf/60 bg-ground/80 text-leaf",
+  "in-development": "border-marigold/50 bg-ground/80 text-marigold",
+  planned: "border-line bg-ground/80 text-ink-2",
 };
 
-/**
- * Each product gets a deterministic tinted panel until a photograph exists.
- * Derived from the slug so the grid has rhythm rather than looking randomised,
- * and so a given product keeps the same panel between visits.
- */
-function hueFor(slug: string) {
-  let h = 0;
-  for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) % 360;
-  return h;
-}
+const STATUS_ORDER = { available: 0, "in-development": 1, planned: 2 } as const;
+
+const CATEGORY_LABEL: Record<string, string> = {
+  ...Object.fromEntries(productCategories.map((c) => [c.key, c.label])),
+  land: "Farmland",
+  service: "Services",
+};
 
 export default function ShopGrid() {
   const [cat, setCat] = useState<LandingCategory | "all">("all");
@@ -45,7 +44,12 @@ export default function ShopGrid() {
             p.description.toLowerCase().includes(term) ||
             p.keywords.some((k) => k.toLowerCase().includes(term))
           : true
-      );
+      )
+      // What can be bought today comes first; the order within a status is the
+      // catalogue's own.
+      .map((p, i) => ({ p, i }))
+      .sort((a, b) => STATUS_ORDER[a.p.status] - STATUS_ORDER[b.p.status] || a.i - b.i)
+      .map(({ p }) => p);
   }, [cat, onlyAvailable, q]);
 
   return (
@@ -127,51 +131,72 @@ export default function ShopGrid() {
             — the catalogue is not the limit of what we can source.
           </p>
         ) : (
-          <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((p) => {
-              const h = hueFor(p.slug);
+          <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((p, idx) => {
+              const photo = photoFor(p);
+              const price = priceLine(p);
+              const href = withSlash(`/${p.slug}`);
               return (
-                <li key={p.slug} className="group">
-                  <Link href={withSlash(`/${p.slug}`)} className="block">
-                    {/* Image slot — tinted panel until a photograph exists */}
-                    <div
-                      className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-line"
-                      style={{
-                        background: `linear-gradient(145deg, hsl(${h} 18% 16%), hsl(${(h + 40) % 360} 22% 11%))`,
-                      }}
-                    >
-                      <svg
-                        viewBox="0 0 120 70"
-                        className="absolute inset-0 h-full w-full opacity-[0.17]"
-                        aria-hidden
-                      >
-                        <path
-                          d="M0 62 L22 30 L34 44 L52 18 L70 48 L88 26 L104 46 L120 34 L120 70 L0 70 Z"
-                          fill="currentColor"
-                          className="text-ink"
-                        />
-                      </svg>
+                <li
+                  key={p.slug}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-ground-2/60 transition-colors hover:border-ink-3"
+                >
+                  <Link href={href} className="block" tabIndex={-1} aria-hidden>
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-ground-3">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- static export, remote CDN thumbnails with srcset */}
+                      <img
+                        src={photoSrc(photo, 500)}
+                        srcSet={photoSrcSet(photo)}
+                        sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        loading={idx < 3 ? "eager" : "lazy"}
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ground/70 via-transparent to-transparent" />
                       <span
-                        className={`absolute left-3 top-3 rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] ${STATUS_CLASS[p.status]}`}
+                        className={`absolute left-3 top-3 rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] backdrop-blur-sm ${STATUS_CLASS[p.status]}`}
                       >
                         {STATUS_LABEL[p.status]}
                       </span>
+                      <span className="absolute bottom-3 left-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/90">
+                        {CATEGORY_LABEL[p.category]}
+                      </span>
                     </div>
+                  </Link>
 
-                    <h3 className="mt-4 text-base font-bold leading-snug transition-colors group-hover:text-marigold">
-                      {p.h1}
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="text-base font-bold leading-snug">
+                      <Link href={href} className="transition-colors group-hover:text-marigold">
+                        {p.h1}
+                      </Link>
                     </h3>
-                    <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-ink-2">
+                    <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-2">
                       {p.description}
                     </p>
-                  </Link>
 
-                  <Link
-                    href={withSlash(`/quote?product=${p.slug}`)}
-                    className="mt-3 inline-block text-sm font-semibold text-marigold hover:text-ink"
-                  >
-                    Request a quote →
-                  </Link>
+                    <div className="mt-auto pt-4">
+                      <p className="text-sm font-bold text-ink">{price.headline}</p>
+                      <p className="text-xs text-ink-3">{price.detail}</p>
+                      <div className="mt-4 flex items-center gap-3">
+                        <Link
+                          href={withSlash(`/quote?product=${p.slug}`)}
+                          className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                            p.status === "available"
+                              ? "bg-marigold text-ground hover:bg-ink"
+                              : "border border-line text-ink hover:border-ink"
+                          }`}
+                        >
+                          {p.status === "available" ? "Get a price" : "Register interest"}
+                        </Link>
+                        <Link href={href} className="text-sm font-semibold text-ink-2 hover:text-marigold">
+                          Details →
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
                 </li>
               );
             })}

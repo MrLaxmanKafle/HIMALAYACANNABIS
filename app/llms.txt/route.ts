@@ -1,6 +1,7 @@
 import { articles } from "@/lib/articles";
 import { landingPages } from "@/lib/landing";
 import { company, productCategories, services } from "@/lib/company";
+import { priceLine } from "@/lib/pricing";
 
 export const dynamic = "force-static";
 
@@ -47,6 +48,19 @@ Key facts:
 - [FAQ](${base}/faq/): Common questions about legality, products, and supply
 - [Press & Media](${base}/press/): Boilerplate, company facts, and media contact
 - [नेपाली](${base}/ne/): Nepali-language company page with FAQ (गाँजा कानून, भाङ्गो, लाइसेन्स, जग्गा)
+
+## Shop — how to buy
+
+- [Shop](${base}/shop/): Full catalogue with supply status and price basis for every product
+- Available to order now (wholesale and export): ${landingPages
+    .filter((p) => p.status === "available" && p.category !== "land" && p.category !== "service")
+    .map((p) => `[${p.h1}](${base}/${p.slug}/) — ${priceLine(p).headline.toLowerCase()}`)
+    .join("; ")}
+- Pricing: quoted per order by product, volume, grade, packing and destination. Request a written quote at ${base}/quote/ or ${company.email}.
+- Ordering steps: choose a product; send product, quantity and delivery country; receive a written quote with price per unit, delivery basis and required export documents; confirm and ship from Nepal.
+- Exports: enquiries welcome; the destination country's rules on hemp seed and fibre are confirmed before quoting.
+- Not for sale: cannabinoid (CBD/THC) extracts are planned and licence-gated; no recreational cannabis is sold.
+- Product photos on the site are illustrative (Wikimedia Commons, open licences), not photos of company stock.
 
 ## Markets & Services
 

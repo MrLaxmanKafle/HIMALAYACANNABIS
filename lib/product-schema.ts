@@ -3,6 +3,8 @@ import { withSlash } from "@/lib/href";
 import type { LandingPage } from "@/lib/landing";
 import { productCategories } from "@/lib/nav";
 import { specPropertiesFor } from "@/lib/specs";
+import { photoFor, photoSrc, photoSourcePage, type Photo } from "@/lib/images";
+import { termsFor, unitCodeFor } from "@/lib/pricing";
 
 const BASE = "https://himalayacannabis.com";
 
@@ -16,9 +18,10 @@ const BASE = "https://himalayacannabis.com";
  *
  * Two deliberate omissions:
  *
- * `price` is never emitted. We quote per enquiry, and inventing a number to
- * satisfy a rich-result requirement would put a figure on the web we would then
- * have to honour or retract.
+ * `price` is emitted only from lib/pricing.ts, which stays empty until the
+ * company confirms real numbers. Inventing one to satisfy a rich-result
+ * requirement would put a figure on the web we would then have to honour or
+ * retract.
  *
  * `offers` is emitted only where something can actually be supplied. A product
  * still at the planned stage gets a Product node and no Offer, because an Offer
@@ -36,6 +39,22 @@ const AVAILABILITY: Record<LandingPage["status"], string | null> = {
 /** Land and advisory pages describe a service, not goods held in stock. */
 const SERVICE_CATEGORIES: LandingPage["category"][] = ["land", "service"];
 
+/** ImageObject with the credit and licence the photo's CC licence asks for. */
+export function imageJsonLd(photo: Photo) {
+  const source = photoSourcePage(photo);
+  return {
+    "@type": "ImageObject",
+    contentUrl: photoSrc(photo, 960),
+    url: photoSrc(photo, 960),
+    caption: photo.alt,
+    creditText: photo.author,
+    creator: { "@type": "Person", name: photo.author },
+    license: photo.licenceUrl,
+    acquireLicensePage: source ?? photo.licenceUrl,
+    copyrightNotice: `${photo.author}, ${photo.licence}`,
+  };
+}
+
 export function productJsonLd(page: LandingPage) {
   const url = `${BASE}${withSlash(`/${page.slug}`)}`;
   const availability = AVAILABILITY[page.status];
@@ -48,6 +67,7 @@ export function productJsonLd(page: LandingPage) {
     name: page.h1,
     description: page.description,
     url,
+    image: imageJsonLd(photoFor(page)),
     ...(isService
       ? {
           provider: { "@type": "Organization", "@id": `${BASE}/#organization` },
@@ -80,11 +100,28 @@ export function productJsonLd(page: LandingPage) {
   };
 
   if (availability && !isService) {
+    const terms = termsFor(page);
     node.offers = {
       "@type": "Offer",
       "@id": `${url}#offer`,
       availability,
-      // Wholesale supply, quoted per enquiry — no price is published.
+      // Only a confirmed price is published (lib/pricing.ts); otherwise quoted per enquiry.
+      ...(terms
+        ? {
+            price: terms.from,
+            priceCurrency: terms.currency,
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: terms.from,
+              priceCurrency: terms.currency,
+              referenceQuantity: {
+                "@type": "QuantitativeValue",
+                value: 1,
+                unitCode: unitCodeFor(terms),
+              },
+            },
+          }
+        : {}),
       businessFunction: "http://purl.org/goodrelations/v1#Sell",
       eligibleCustomerType: "http://purl.org/goodrelations/v1#Business",
       seller: { "@type": "Organization", "@id": `${BASE}/#organization` },
@@ -113,6 +150,7 @@ export function catalogueJsonLd(pages: LandingPage[]) {
       position: i + 1,
       url: `${BASE}${withSlash(`/${p.slug}`)}`,
       name: p.h1,
+      image: photoSrc(photoFor(p), 960),
     })),
   };
 }
