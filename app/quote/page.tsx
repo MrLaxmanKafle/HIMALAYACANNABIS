@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import RfqForm from "@/components/RfqForm";
 import { company } from "@/lib/company";
@@ -86,12 +87,12 @@ export default function QuotePage() {
             {company.email}
           </a>
           . For investment discussions specifically, see our{" "}
-          <a
+          <Link
             href="/investors/"
             className="font-semibold text-marigold hover:text-ink"
           >
             Investors page
-          </a>
+          </Link>
           .
         </p>
       </section>

@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: "What THC levels do your products contain?",
-    a: "Industrial hemp products are produced maintaining THC content below 0.3%, as prescribed by prevailing law. Every product undergoes mandatory chemical testing at a certified laboratory before sale or distribution.",
+    a: "Industrial hemp products are produced maintaining THC content below 0.3%, as prescribed by prevailing law. Every product must pass mandatory chemical testing at a certified laboratory before sale or distribution. Nepal does not yet have an accredited cannabis testing laboratory, which is why several of our lines are not on sale yet.",
   },
   {
     q: "What products do you offer?",

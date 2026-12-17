@@ -27,38 +27,59 @@ const BASE = "https://himalayacannabis.com";
 
 const AVAILABILITY: Record<LandingPage["status"], string | null> = {
   available: "https://schema.org/InStock",
-  "in-development": "https://schema.org/PreOrder",
+  // PreOrder asserts an order can be placed now, and search engines expect a
+  // price with it. We publish neither, so no Offer until the line is available.
+  "in-development": null,
   planned: null, // no Offer at all — nothing is on sale
 };
+
+/** Land and advisory pages describe a service, not goods held in stock. */
+const SERVICE_CATEGORIES: LandingPage["category"][] = ["land", "service"];
 
 export function productJsonLd(page: LandingPage) {
   const url = `${BASE}${withSlash(`/${page.slug}`)}`;
   const availability = AVAILABILITY[page.status];
   const category = productCategories.find((c) => c.key === page.category);
+  const isService = SERVICE_CATEGORIES.includes(page.category);
 
   const node: Record<string, unknown> = {
-    "@type": "Product",
+    "@type": isService ? "Service" : "Product",
     "@id": `${url}#product`,
     name: page.h1,
     description: page.description,
     url,
-    brand: { "@type": "Organization", "@id": `${BASE}/#organization` },
-    manufacturer: { "@type": "Organization", "@id": `${BASE}/#organization` },
-    countryOfOrigin: { "@type": "Country", name: "Nepal" },
+    ...(isService
+      ? {
+          provider: { "@type": "Organization", "@id": `${BASE}/#organization` },
+          areaServed: { "@type": "Country", name: "Nepal" },
+        }
+      : {
+          brand: { "@type": "Organization", "@id": `${BASE}/#organization` },
+          manufacturer: {
+            "@type": "Organization",
+            "@id": `${BASE}/#organization`,
+          },
+          countryOfOrigin: { "@type": "Country", name: "Nepal" },
+        }),
     ...(category ? { category: category.label } : {}),
-    additionalProperty: [
-      {
-        "@type": "PropertyValue",
-        name: "Supply status",
-        value: page.statusNote,
-      },
-      // The technical sheet, machine-readable — this is what an assistant
-      // answering "who supplies cold-pressed hemp seed oil" can actually quote.
-      ...specPropertiesFor(page),
-    ],
+    // schema.org defines additionalProperty on Product, not on Service.
+    ...(isService
+      ? {}
+      : {
+          additionalProperty: [
+            {
+              "@type": "PropertyValue",
+              name: "Supply status",
+              value: page.statusNote,
+            },
+            // The technical sheet, machine-readable — this is what an assistant
+            // answering "who supplies cold-pressed hemp seed oil" can actually quote.
+            ...specPropertiesFor(page),
+          ],
+        }),
   };
 
-  if (availability) {
+  if (availability && !isService) {
     node.offers = {
       "@type": "Offer",
       "@id": `${url}#offer`,

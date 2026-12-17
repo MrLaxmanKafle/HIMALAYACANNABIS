@@ -209,8 +209,8 @@ export default async function ArticlePage({
         <footer className="mt-16 border-t border-line pt-8">
           <p className="text-sm leading-relaxed text-ink-3">
             Published by {company.name} — Nepal&apos;s compliance-first medical
-            and industrial hemp company. We operate only under licence, test
-            every product at a certified laboratory, and never engage in
+            and industrial hemp company. We operate only under licence, commit
+            every product to certified laboratory testing, and never engage in
             recreational transactions.
           </p>
           <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold">

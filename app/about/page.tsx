@@ -7,7 +7,7 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "About Us — Nepal Hemp Company",
   description:
-    "Himalaya Cannabis is a Nepali company cultivating and processing licensed medical and industrial hemp in the Himalayan and hilly regions of Nepal.",
+    "Himalaya Cannabis is a Nepali company building licensed cultivation and processing of medical and industrial hemp in the Himalayan and hilly regions of Nepal.",
   keywords: [
     "Himalaya Cannabis company",
     "Nepal hemp company",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Himalaya Cannabis — Nepal Hemp Company",
     description:
-      "Himalaya Cannabis is a Nepali company cultivating and processing licensed medical and industrial hemp in the Himalayan and hilly regions of Nepal.",
+      "Himalaya Cannabis is a Nepali company building licensed cultivation and processing of medical and industrial hemp in the Himalayan and hilly regions of Nepal.",
     url: "https://himalayacannabis.com/about",
     type: "website",
     images: [
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Himalaya Cannabis — Nepal Hemp Company",
     description:
-      "Himalaya Cannabis is a Nepali company cultivating and processing licensed medical and industrial hemp in the Himalayan and hilly regions of Nepal.",
+      "Himalaya Cannabis is a Nepali company building licensed cultivation and processing of medical and industrial hemp in the Himalayan and hilly regions of Nepal.",
     images: ["https://himalayacannabis.com/about/opengraph-image.png"],
   },
   alternates: { canonical: "/about" },

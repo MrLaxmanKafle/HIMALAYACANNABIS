@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 const areas = [
   {
     title: "Cultivation & agronomy",
-    body: "Field agronomists, farm supervisors, and seasonal cultivation teams across our licensed growing sites — working directly with hill farmer partners.",
+    body: "Field agronomists, farm supervisors, and seasonal cultivation teams across our growing sites as they are licensed — working directly with hill farmer partners.",
   },
   {
     title: "Laboratory & quality",

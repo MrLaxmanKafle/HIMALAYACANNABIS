@@ -56,7 +56,7 @@ export const productCategories: ProductCategory[] = [
     slug: "cbd-wellness",
     name: "CBD & Wellness",
     summary:
-      "Lab-tested CBD and wellness formulations produced under licence, with certified THC content below the legal threshold.",
+      "CBD and wellness formulations to be produced under licence, laboratory-tested with certified THC content below the legal threshold.",
     items: ["CBD extracts", "Tinctures", "Topicals & balms", "Wellness supplements"],
     status: "planned",
   },
@@ -82,7 +82,7 @@ export const services = [
   {
     name: "THC/CBD Testing Laboratory",
     summary:
-      "A certified laboratory for THC/CBD content and quality testing as prescribed by prevailing law — for our own products and as a service to the sector, in collaboration with the relevant authority.",
+      "A planned certified laboratory for THC/CBD content and quality testing as prescribed by prevailing law — for our own products and as a service to the sector, in collaboration with the relevant authority.",
   },
   {
     name: "Seed Supply & Genetics",

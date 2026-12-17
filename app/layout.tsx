@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s — Himalaya Cannabis",
   },
   description:
-    "Licensed medical and industrial hemp from Nepal — textiles, seed foods, CBD wellness, and ayurvedic products. Lab-tested. No recreational sales.",
+    "Medical and industrial hemp from Nepal, built licence by licence — textiles, seed foods, CBD wellness, and ayurvedic products. No recreational sales.",
   keywords: [
     "Himalaya Cannabis",
     "Nepal hemp",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: company.name,
     title: `${company.name} — Himalayan Hemp & Medical Cannabis, Nepal`,
     description:
-      "Licensed medical and industrial hemp from the Himalayan and hilly regions of Nepal. Lab-tested textiles, seed foods, wellness products, and cannabis-sector services.",
+      "Medical and industrial hemp from the Himalayan and hilly regions of Nepal, built licence by licence. Textiles, seed foods, wellness products, and cannabis-sector services.",
     images: [{ url: "https://himalayacannabis.com/opengraph-image.png", width: 2400, height: 1260, alt: "Himalaya Cannabis" }],
     locale: "en_US",
   },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${company.name} — Himalayan Hemp, Nepal`,
     description:
-      "Licensed medical and industrial hemp from the Himalayan regions of Nepal. Lab-tested. No recreational sales.",
+      "Medical and industrial hemp from the Himalayan regions of Nepal, built licence by licence. No recreational sales.",
   },
   robots: { index: true, follow: true },
 };

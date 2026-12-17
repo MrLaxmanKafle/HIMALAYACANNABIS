@@ -9,6 +9,6 @@ export default async function Image() {
   return renderOgImage({
     eyebrow: "Himalaya Cannabis",
     title: "Hemp Products",
-    description: "Textiles, seed foods, CBD wellness, ayurvedic formulations, and cosmetics — lab-tested, licensed.",
+    description: "Textiles, seed foods, CBD wellness, ayurvedic formulations, and cosmetics — under licence, tested by lot.",
   });
 }

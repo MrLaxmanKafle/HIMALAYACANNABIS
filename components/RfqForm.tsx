@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { company } from "@/lib/company";
 import { landingPages } from "@/lib/landing";
@@ -27,18 +27,17 @@ const inputClass =
 
 export default function RfqForm() {
   const searchParams = useSearchParams();
-  const [product, setProduct] = useState("");
+  // Prefill from ?product=<slug>. Read once as the initial value, so whatever
+  // the visitor types afterwards is never overwritten.
+  const [product, setProduct] = useState(() => {
+    const productParam = searchParams.get("product");
+    if (!productParam) return "";
+    const match = landingPages.find((p) => p.slug === productParam);
+    return match ? match.h1 : productParam;
+  });
   const [country, setCountry] = useState(countries[0]);
   const [timeline, setTimeline] = useState(timelines[0]);
   const [volumeUnit, setVolumeUnit] = useState(volumeUnits[0]);
-
-  useEffect(() => {
-    const productParam = searchParams.get("product");
-    if (productParam) {
-      const match = landingPages.find((p) => p.slug === productParam);
-      setProduct(match ? match.h1 : productParam);
-    }
-  }, [searchParams]);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -154,7 +153,7 @@ export default function RfqForm() {
       <p className="mt-6 text-xs leading-relaxed text-ink-3">
         This is a request for information and pricing, not a purchase order or
         binding commitment on either side. Several of our lines are still
-        pre-licence or pre-production — we'll tell you plainly where each
+        pre-licence or pre-production — we&apos;ll tell you plainly where each
         product actually stands when we reply.
       </p>
     </form>

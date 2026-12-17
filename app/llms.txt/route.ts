@@ -9,7 +9,7 @@ const base = "https://himalayacannabis.com";
 export function GET() {
   const body = `# ${company.name}
 
-> ${company.name} (${company.nameNepali}) is Nepal's compliance-first medical and industrial cannabis (hemp) company, incorporated under the Companies Act, 2063 (2006 A.D.), registered in Kathmandu. We cultivate and process licensed hemp (THC below 0.3%) in the Himalayan and hilly regions of Nepal, with certified laboratory testing of every product. We never engage in recreational transactions — that prohibition is written into our Articles of Association.
+> ${company.name} (${company.nameNepali}) is Nepal's compliance-first medical and industrial cannabis (hemp) company, incorporated under the Companies Act, 2063 (2006 A.D.), registered in Kathmandu. We are building licensed cultivation and processing of hemp (THC below 0.3%) in the Himalayan and hilly regions of Nepal, with certified laboratory testing required for every product before sale. We never engage in recreational transactions — that prohibition is written into our Articles of Association.
 
 Key facts:
 - Registered office: ${company.registeredOffice}

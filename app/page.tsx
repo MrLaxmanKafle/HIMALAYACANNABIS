@@ -34,9 +34,10 @@ export default function HomePage() {
             <span className="text-marigold">grown right.</span>
           </h1>
           <p className="rise rise-3 mt-7 max-w-xl text-lg leading-relaxed text-ink-2">
-            We cultivate and process licensed medical and industrial cannabis in
-            the mountains of Nepal — turning a plant the Himalaya has known for
-            centuries into lab-tested textiles, foods, and wellness products.
+            We are building licensed cultivation and processing of medical and
+            industrial cannabis in the mountains of Nepal — turning a plant the
+            Himalaya has known for centuries into tested textiles, foods, and
+            wellness products.
           </p>
           <div className="rise rise-4 mt-10 flex flex-wrap gap-4">
             <Link

@@ -16,10 +16,22 @@ import {
 
 type MenuKey = "products" | "services" | "land" | "company";
 
-const simpleLinks = [
-  { href: "/learn/", label: "Learn" },
-  { href: "/ne/", label: "नेपाली" },
-];
+function Chevron({ up }: { up: boolean }) {
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      className={`transition-transform ${up ? "rotate-180" : ""}`}
+      aria-hidden
+    >
+      <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export default function Header() {
   const pathname = usePathname();
@@ -28,12 +40,15 @@ export default function Header() {
   const [mobileSection, setMobileSection] = useState<MenuKey | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
 
-  // Close menus on route change
-  useEffect(() => {
+  // Close menus on route change. Done during render rather than in an effect,
+  // so the closed state is part of the same render as the new route.
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
     setMenu(null);
     setOpen(false);
     setMobileSection(null);
-  }, [pathname]);
+  }
 
   // Close on outside click / Escape
   useEffect(() => {
@@ -61,21 +76,6 @@ export default function Header() {
     `flex items-center gap-1 text-sm transition-colors ${
       active ? "font-semibold text-marigold" : "text-ink-2 hover:text-ink"
     }`;
-
-  const Chevron = ({ up }: { up: boolean }) => (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      className={`transition-transform ${up ? "rotate-180" : ""}`}
-      aria-hidden
-    >
-      <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
 
   return (
     <header className="sticky top-0 z-50 border-b border-line-2 bg-ground/90 backdrop-blur-md">

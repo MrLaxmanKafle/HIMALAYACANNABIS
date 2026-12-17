@@ -66,7 +66,7 @@ const zones = [
   {
     Art: TourArt,
     title: "Field-to-lab transparency tours",
-    body: 'Walk the route every product actually takes: cultivation rows, drying and processing, our certified testing laboratory, finished goods. Compliance you can see, not just read about — the clearest proof of "licensed, lab-tested" we can offer.',
+    body: 'Walk the route every product actually takes: cultivation rows, drying and processing, our planned testing laboratory, finished goods. Compliance you can see, not just read about — the clearest proof of "licensed, lab-tested" we can offer.',
   },
   {
     Art: LodgeArt,
