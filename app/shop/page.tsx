@@ -70,7 +70,7 @@ const faq = [
   },
   {
     q: "How much do hemp seeds and hemp fibre cost?",
-    a: "Prices are quoted per order, because they depend on volume, grade, packing and destination. Send the product, quantity and delivery country through the quote form and you get a written price per kilogram for that order.",
+    a: "Each order is priced individually, because the price depends on volume, grade, packing and destination. Send the product, quantity and delivery country through the quote form and you get a written price per kilogram for that order.",
   },
   {
     q: "Is there a minimum order?",
@@ -111,7 +111,7 @@ export default function ShopPage() {
                 isPartOf: { "@id": `${BASE}/#website` },
                 about: { "@id": `${BASE}/#organization` },
                 primaryImageOfPage: photoSrc(hero, 960),
-                dateModified: "2026-12-17",
+                dateModified: "2026-12-18",
               },
               breadcrumbJsonLd([
                 { name: "Home", path: "/" },
@@ -157,7 +157,7 @@ export default function ShopPage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ground via-ground/85 to-ground/30" />
         <div className="mx-auto max-w-6xl px-5 pb-16 pt-24">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-leaf">
-            Shop · Wholesale &amp; export
+            Now taking orders · Wholesale &amp; export
           </p>
           <h1 className="mt-3 max-w-3xl text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold leading-[1.05] tracking-[-0.015em]">
             Himalayan hemp, straight from Nepal

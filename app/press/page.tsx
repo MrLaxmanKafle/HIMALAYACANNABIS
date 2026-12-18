@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 const shortBoilerplate =
-  "Himalaya Cannabis Pvt. Ltd. is a Nepali hemp and cannabis company registered in Kathmandu. It supplies Himalayan natural fibre, is building licensed cultivation and processing of medical and industrial hemp, and publishes the Nepal Cannabis Law Tracker.";
+  "Himalaya Cannabis Pvt. Ltd. is a Nepali hemp and cannabis company registered in Kathmandu. It supplies hemp seed (bhango), raw hemp fibre and allo nettle fibre wholesale and for export, and publishes the Nepal Cannabis Law Tracker.";
 
 const longBoilerplate =
   "Himalaya Cannabis Pvt. Ltd. is a Nepali company incorporated in 2026 under the Companies Act, 2063, with its registered office in Kathmandu. Its work covers Himalayan natural fibre including allo and hemp textiles, hemp seed oil and foods, and the licensed cultivation and processing of medical and industrial hemp as Nepal's legal framework comes into force. The company publishes the Nepal Cannabis Law Tracker and Nepal Cannabis News, English-language records of the country's cannabis regulation. Its Articles of Association prohibit any transaction for recreational purposes.";

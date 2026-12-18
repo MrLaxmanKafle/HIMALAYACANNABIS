@@ -26,6 +26,21 @@ export const company = {
    * Search-engine ownership tokens: the content="…" value of the HTML-tag
    * verification method in Google Search Console and Bing Webmaster Tools.
    */
+  /**
+   * Official profiles, e.g. "https://www.youtube.com/@himalayacannabis".
+   * Listed as sameAs in the Organization data so search engines and AI
+   * assistants tie the channel and the site to the same company. The launch
+   * video, when set, is embedded on the homepage.
+   */
+  social: {
+    youtube: "",
+    facebook: "",
+    instagram: "",
+    linkedin: "",
+    tiktok: "",
+  },
+  /** YouTube video ID of the launch film (the part after "v=" or youtu.be/). */
+  launchVideoId: "",
   searchVerification: {
     google: "",
     bing: "",

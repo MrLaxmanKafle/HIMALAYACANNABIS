@@ -42,7 +42,7 @@ export async function generateMetadata({
     },
     other: {
       "article:published_time": "2026-08-13",
-      "article:modified_time": "2026-08-13",
+      "article:modified_time": "2026-12-18",
       "article:author": "Himalaya Cannabis Pvt. Ltd.",
     },
     twitter: {

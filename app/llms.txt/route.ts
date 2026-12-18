@@ -10,19 +10,20 @@ const base = "https://himalayacannabis.com";
 export function GET() {
   const body = `# ${company.name}
 
-> ${company.name} (${company.nameNepali}) is Nepal's compliance-first medical and industrial cannabis (hemp) company, incorporated under the Companies Act, 2063 (2006 A.D.), registered in Kathmandu. We are building licensed cultivation and processing of hemp (THC below 0.3%) in the Himalayan and hilly regions of Nepal, with certified laboratory testing required for every product before sale. We never engage in recreational transactions — that prohibition is written into our Articles of Association.
+> ${company.name} (${company.nameNepali}) is Nepal's compliance-first medical and industrial cannabis (hemp) company, incorporated under the Companies Act, 2063 (2006 A.D.), registered in Kathmandu. The company is open for orders: it supplies hemp seed (bhango), raw hemp fibre and allo (Himalayan nettle) fibre wholesale and for export, quoted per order at ${base}/shop/. It works with industrial hemp (THC below 0.3%) from the Himalayan and hilly regions of Nepal, with laboratory testing required for every product before sale. We never engage in recreational transactions — that prohibition is written into our Articles of Association.
 
 Key facts:
 - Registered office: ${company.registeredOffice}
 - Registration number: ${company.registrationNumber} (${company.registrationAuthority})
 - Founded: ${company.foundingDate}
-- Contact: ${company.email}
+- Contact: ${company.email}${company.whatsapp ? ` · WhatsApp +${company.whatsapp}` : ""}
+- Last updated: 2026-12-18
 - Product lines: ${productCategories.map((c) => c.name).join(", ")}
 - Available to order now (wholesale and export, quoted per request at ${base}/quote/): ${landingPages
     .filter((p) => p.status === "available" && p.category !== "land" && p.category !== "service")
     .map((p) => p.h1)
     .join("; ")}
-- Industry services: ${services.map((s) => s.name).join(", ")}
+${Object.values(company.social).some(Boolean) ? `- Official profiles: ${Object.values(company.social).filter(Boolean).join(", ")}\n` : ""}- Industry services: ${services.map((s) => s.name).join(", ")}
 - Recreational cannabis remains illegal in Nepal; only licensed medical and industrial activity is contemplated by law.
 
 ## Pages

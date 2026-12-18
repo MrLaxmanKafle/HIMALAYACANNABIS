@@ -61,7 +61,7 @@ const faqs = [
   },
   {
     q: "Can I order online?",
-    a: "Not yet. Online sales will open only once the required licences are in place. For now, all supply is arranged through direct inquiry.",
+    a: "Yes. Browse the shop at himalayacannabis.com/shop, pick a product and send your quantity and delivery country through the quote form. We reply with a written price, and the order is confirmed once you accept it. Hemp seed (bhango), raw hemp fibre and allo nettle fibre are available to order now, wholesale and for export.",
   },
   {
     q: "Do you work with farmers?",

@@ -67,10 +67,10 @@ export function priceLine(page: Pick<LandingPage, "slug" | "status" | "category"
     return { headline: "Fee quoted per project", detail: "Scope first, then a fixed quote" };
   }
   if (page.status === "available") {
-    return { headline: "Wholesale price on request", detail: "Quoted by volume and destination" };
+    return { headline: "Taking orders now", detail: "Send quantity and destination for your price" };
   }
   if (page.status === "in-development") {
-    return { headline: "Reserve volume now", detail: "Indicative pricing on request" };
+    return { headline: "Taking reservations", detail: "Reserve volume ahead of first production" };
   }
   return { headline: "Not yet on sale", detail: "Register interest for launch pricing" };
 }

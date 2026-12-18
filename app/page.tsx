@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { company, productCategories, services } from "@/lib/company";
 import Mountains from "@/components/Mountains";
+import { landingPages } from "@/lib/landing";
+import { withSlash } from "@/lib/href";
+import { photoCredit, photoFor, photoSrc, photoSrcSet } from "@/lib/images";
+
+/** What a visitor arriving from the launch video can order today. */
+const onSale = landingPages.filter(
+  (p) => p.status === "available" && p.category !== "land" && p.category !== "service",
+);
 
 const OG_IMAGE = "https://himalayacannabis.com/opengraph-image.png";
 
@@ -28,29 +36,39 @@ export default function HomePage() {
           <p className="rise rise-1 text-sm tracking-[0.35em] text-ink-2">
             {company.nameNepali}
           </p>
+          <p className="rise rise-1 mt-4 inline-flex items-center gap-2 rounded-full border border-leaf/50 bg-ground/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-leaf">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-leaf" />
+            Now taking orders
+          </p>
           <h1 className="rise rise-2 mt-5 max-w-3xl text-[clamp(2.6rem,7vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.02em]">
             Himalayan hemp,
             <br />
             <span className="text-marigold">grown right.</span>
           </h1>
           <p className="rise rise-3 mt-7 max-w-xl text-lg leading-relaxed text-ink-2">
-            We are building licensed cultivation and processing of medical and
-            industrial cannabis in the mountains of Nepal — turning a plant the
-            Himalaya has known for centuries into tested textiles, foods, and
+            Hemp seed (bhango), raw hemp fibre and allo nettle fibre from the
+            mountains of Nepal, supplied wholesale and for export — a plant the
+            Himalaya has known for centuries, turned into tested fibre, food and
             wellness products.
           </p>
           <div className="rise rise-4 mt-10 flex flex-wrap gap-4">
             <Link
-              href="/products/"
+              href="/shop/"
               className="rounded-full bg-marigold px-7 py-3 font-semibold text-ground transition-colors hover:bg-ink"
             >
-              Explore products
+              Shop now
+            </Link>
+            <Link
+              href="/quote/"
+              className="rounded-full border border-line px-7 py-3 font-medium text-ink transition-colors hover:border-ink"
+            >
+              Get a price
             </Link>
             <Link
               href="/investors/"
-              className="rounded-full border border-line px-7 py-3 font-medium text-ink transition-colors hover:border-ink"
+              className="self-center px-2 text-sm font-semibold text-ink-2 transition-colors hover:text-marigold"
             >
-              Invest with us
+              Invest with us →
             </Link>
           </div>
         </div>
@@ -69,6 +87,67 @@ export default function HomePage() {
           .
         </p>
       </section>
+
+      {/* On sale now — the first thing a new visitor can act on */}
+      <section className="mx-auto max-w-6xl px-5 pt-20">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="text-[clamp(1.9rem,3.5vw,2.8rem)] font-bold tracking-[-0.01em]">
+            On sale now
+          </h2>
+          <Link href="/shop/" className="text-sm font-semibold text-marigold hover:text-ink">
+            See the full shop →
+          </Link>
+        </div>
+        <ul className="mt-8 grid gap-6 md:grid-cols-3">
+          {onSale.map((p) => {
+            const photo = photoFor(p);
+            return (
+              <li key={p.slug} className="group overflow-hidden rounded-2xl border border-line bg-ground-2/60">
+                <Link href={withSlash(`/${p.slug}`)} className="block">
+                  <div className="aspect-[4/3] overflow-hidden bg-ground-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+                    <img
+                      src={photoSrc(photo, 500)}
+                      srcSet={photoSrcSet(photo)}
+                      sizes="(min-width: 768px) 360px, 100vw"
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-leaf">
+                      Taking orders
+                    </p>
+                    <h3 className="mt-1.5 text-lg font-bold leading-snug transition-colors group-hover:text-marigold">
+                      {p.h1}
+                    </h3>
+                    <p className="mt-1 text-[11px] text-ink-3">Illustrative photo. {photoCredit(photo)}</p>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {company.launchVideoId && (
+        <section className="mx-auto max-w-4xl px-5 pt-20">
+          <h2 className="text-2xl font-bold">Watch: meet Himalaya Cannabis</h2>
+          <div className="mt-6 aspect-video overflow-hidden rounded-2xl border border-line">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${company.launchVideoId}`}
+              title="Himalaya Cannabis launch video"
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="h-full w-full"
+            />
+          </div>
+        </section>
+      )}
 
       {/* Product lines — a ledger, not a card grid */}
       <section className="mx-auto max-w-6xl px-5 py-24">
