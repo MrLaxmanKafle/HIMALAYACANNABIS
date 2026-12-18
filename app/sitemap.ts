@@ -5,6 +5,7 @@ import { trackerUpdated } from "@/lib/tracker";
 import { newsUpdated } from "@/lib/news";
 import { orderUpdated } from "@/lib/court-order";
 import { guides } from "@/lib/guides";
+import { photoFor, photos, photoSrc } from "@/lib/images";
 
 export const dynamic = "force-static";
 
@@ -15,12 +16,17 @@ const base = "https://himalayacannabis.com";
 // the underlying content actually changes — not stamped from build time.
 const CONTENT_UPDATED = "2026-12-17";
 
-type Entry = { path: string; lastmod: string; priority: number };
+type Entry = { path: string; lastmod: string; priority: number; images?: string[] };
 
 const staticRoutes: Entry[] = [
   { path: "", lastmod: CONTENT_UPDATED, priority: 1 },
   { path: "/products", lastmod: CONTENT_UPDATED, priority: 0.9 },
-  { path: "/shop", lastmod: CONTENT_UPDATED, priority: 0.9 },
+  {
+    path: "/shop",
+    lastmod: CONTENT_UPDATED,
+    priority: 0.9,
+    images: [photoSrc(photos["cannabis-himalaya"], 960)],
+  },
   { path: "/quote", lastmod: CONTENT_UPDATED, priority: 0.9 },
   { path: "/services", lastmod: CONTENT_UPDATED, priority: 0.8 },
   { path: "/about", lastmod: CONTENT_UPDATED, priority: 0.7 },
@@ -50,6 +56,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastmod: CONTENT_UPDATED,
       // Lines available or in development rank ahead of licence-gated concepts.
       priority: p.status === "available" ? 0.8 : p.status === "in-development" ? 0.7 : 0.6,
+      // Image sitemap entries let product photos surface in image search.
+      images: [photoSrc(photoFor(p), 960)],
     })),
     ...guides.map((g) => ({ path: `/${g.slug}`, lastmod: g.updated, priority: 0.8 })),
     // Articles carry their own real publication date.
@@ -65,5 +73,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: e.lastmod,
     changeFrequency: e.path === "" ? "weekly" : "monthly",
     priority: e.priority,
+    ...(e.images ? { images: e.images } : {}),
   }));
 }

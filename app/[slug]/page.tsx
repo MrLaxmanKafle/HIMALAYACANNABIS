@@ -8,6 +8,8 @@ import { withSlash } from "@/lib/href";
 import { productJsonLd } from "@/lib/product-schema";
 import SpecSheet from "@/components/SpecSheet";
 import { productCategories } from "@/lib/nav";
+import { photoCredit, photoFor, photoSourcePage, photoSrc, photoSrcSet } from "@/lib/images";
+import { priceLine } from "@/lib/pricing";
 
 export const dynamicParams = false;
 
@@ -71,6 +73,9 @@ export default async function KeywordLandingPage({
     .map((r) => landingPages.find((p) => p.slug === r))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
+  const photo = photoFor(page);
+  const price = priceLine(page);
+
   const categoryMeta = productCategories.find((c) => c.key === page.category);
   const categoryLabel = categoryMeta?.label ?? "this range";
   const categoryHub = categoryMeta?.hub;
@@ -87,6 +92,7 @@ export default async function KeywordLandingPage({
         description: page.description,
         url: `https://himalayacannabis.com/${page.slug}/`,
         provider: { "@type": "Organization", name: company.name },
+        primaryImageOfPage: photoSrc(photo, 960),
       },
       productJsonLd(page),
       {
@@ -127,38 +133,66 @@ export default async function KeywordLandingPage({
       />
 
       <section className="border-b border-line-2">
-        <div className="mx-auto max-w-6xl px-5 pb-14 pt-20">
-          <p
-            className={`text-xs font-semibold uppercase tracking-[0.14em] ${
-              page.status === "available" ? "text-leaf" : "text-marigold"
-            }`}
-          >
-            {statusLabel[page.status]}
-          </p>
-          <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold tracking-[-0.015em]">
-            {page.h1}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
-            {page.lede}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-5">
-            <Link
-              // Slash before the query string: next/link normalises this when
-              // it renders, but the raw prop is also serialised into the RSC
-              // payload, where Google's renderer finds it and crawls the
-              // unslashed URL — which then redirects.
-              href={withSlash(`/quote?product=${page.slug}`)}
-              className="inline-block rounded-full bg-marigold px-7 py-3 font-semibold text-ground transition-colors hover:bg-ink"
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-20 lg:grid-cols-[1.25fr_1fr]">
+          <div>
+            <p
+              className={`text-xs font-semibold uppercase tracking-[0.14em] ${
+                page.status === "available" ? "text-leaf" : "text-marigold"
+              }`}
             >
-              Request a quote
-            </Link>
-            <a
-              href={`mailto:${company.email}?subject=${encodeURIComponent(page.inquirySubject)}`}
-              className="text-sm font-semibold text-ink-2 hover:text-marigold"
-            >
-              or email us directly →
-            </a>
+              {statusLabel[page.status]}
+            </p>
+            <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold tracking-[-0.015em]">
+              {page.h1}
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
+              {page.lede}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <Link
+                // Slash before the query string: next/link normalises this when
+                // it renders, but the raw prop is also serialised into the RSC
+                // payload, where Google's renderer finds it and crawls the
+                // unslashed URL — which then redirects.
+                href={withSlash(`/quote?product=${page.slug}`)}
+                className="inline-block rounded-full bg-marigold px-7 py-3 font-semibold text-ground transition-colors hover:bg-ink"
+              >
+                Request a quote
+              </Link>
+              <a
+                href={`mailto:${company.email}?subject=${encodeURIComponent(page.inquirySubject)}`}
+                className="text-sm font-semibold text-ink-2 hover:text-marigold"
+              >
+                or email us directly →
+              </a>
+            </div>
           </div>
+
+          <figure>
+            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-ground-3">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export, remote CDN thumbnails with srcset */}
+              <img
+                src={photoSrc(photo, 960)}
+                srcSet={photoSrcSet(photo)}
+                sizes="(min-width: 1024px) 460px, 100vw"
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                fetchPriority="high"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption className="mt-2 text-[11px] leading-snug text-ink-3">
+              Illustrative photo.{" "}
+              {photoSourcePage(photo) ? (
+                <a href={photoSourcePage(photo)!} rel="noopener" className="hover:text-ink">
+                  {photoCredit(photo)}
+                </a>
+              ) : (
+                photoCredit(photo)
+              )}
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -206,6 +240,19 @@ export default async function KeywordLandingPage({
         </div>
 
         <aside className="h-fit border-l border-line pl-8">
+          <div className="mb-8 rounded-2xl border border-line bg-ground-2 p-5">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-3">
+              Price
+            </h2>
+            <p className="mt-2 text-lg font-bold text-ink">{price.headline}</p>
+            <p className="text-sm text-ink-2">{price.detail}</p>
+            <Link
+              href={withSlash(`/quote?product=${page.slug}`)}
+              className="mt-4 inline-block rounded-full bg-marigold px-5 py-2 text-sm font-semibold text-ground transition-colors hover:bg-ink"
+            >
+              {page.status === "available" ? "Get a price" : "Register interest"}
+            </Link>
+          </div>
           <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-3">
             {page.offer.title}
           </h2>
