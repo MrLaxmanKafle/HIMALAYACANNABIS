@@ -193,6 +193,14 @@ export default function Header() {
             </div>
 
             <Link
+              href="/shop/"
+              className={`text-sm transition-colors ${
+                isActive("/shop") ? "font-semibold text-marigold" : "text-ink-2 hover:text-ink"
+              }`}
+            >
+              Shop
+            </Link>
+            <Link
               href="/ne/"
               className={`text-sm transition-colors ${
                 isActive("/ne") ? "font-semibold text-marigold" : "text-ink-2 hover:text-ink"
@@ -234,12 +242,20 @@ export default function Header() {
           className="max-h-[75vh] overflow-y-auto border-t border-line-2 px-5 pb-6 lg:hidden"
           aria-label="Mobile"
         >
-          <Link
-            href="/quote/"
-            className="mt-4 block rounded-full bg-marigold px-5 py-2.5 text-center font-semibold text-ground"
-          >
-            Request a Quote
-          </Link>
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            <Link
+              href="/shop/"
+              className="block rounded-full bg-marigold px-5 py-2.5 text-center font-semibold text-ground"
+            >
+              Shop now
+            </Link>
+            <Link
+              href="/quote/"
+              className="block rounded-full border border-line px-5 py-2.5 text-center font-semibold text-ink"
+            >
+              Get a price
+            </Link>
+          </div>
 
           <MobileSection
             label="Products"

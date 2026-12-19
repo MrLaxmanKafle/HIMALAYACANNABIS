@@ -68,6 +68,9 @@ const organizationJsonLd = {
       logo: "https://himalayacannabis.com/icon.svg",
       email: company.email,
       description: company.natureOfBusiness,
+      ...(Object.values(company.social).some(Boolean)
+        ? { sameAs: Object.values(company.social).filter(Boolean) }
+        : {}),
       foundingDate: company.foundingDate,
       identifier: {
         "@type": "PropertyValue",
