@@ -59,7 +59,8 @@ ${Object.values(company.social).some(Boolean) ? `- Official profiles: ${Object.v
     .join("; ")}
 - Pricing: quoted per order by product, volume, grade, packing and destination. Request a written quote at ${base}/quote/ or ${company.email}.
 - Ordering steps: choose a product; send product, quantity and delivery country; receive a written quote with price per unit, delivery basis and required export documents; confirm and ship from Nepal.
-- Exports: enquiries welcome; the destination country's rules on hemp seed and fibre are confirmed before quoting.
+- Exports: enquiries welcome; the destination country's rules on hemp seed and fibre are confirmed before quoting. Buyer guides: [India](${base}/export-hemp-to-india/) (FSSAI standard 2.16, importer licences, documents, overland route) and [China](${base}/export-hemp-to-china/) (GACC Decree 248 registration, phytosanitary rules, CBD ban).
+- [Shop in Nepali / नेपालीमा पसल](${base}/ne/shop/)
 - Not for sale: cannabinoid (CBD/THC) extracts are planned and licence-gated; no recreational cannabis is sold.
 - Product photos on the site are illustrative (Wikimedia Commons, open licences), not photos of company stock.
 

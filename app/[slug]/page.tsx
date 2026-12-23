@@ -10,6 +10,7 @@ import SpecSheet from "@/components/SpecSheet";
 import { productCategories } from "@/lib/nav";
 import { photoCredit, photoFor, photoSourcePage, photoSrc, photoSrcSet } from "@/lib/images";
 import { priceLine } from "@/lib/pricing";
+import { AddToQuoteButton } from "@/components/AddToQuote";
 
 export const dynamicParams = false;
 
@@ -159,6 +160,7 @@ export default async function KeywordLandingPage({
               >
                 Request a quote
               </Link>
+              <AddToQuoteButton slug={page.slug} />
               <a
                 href={`mailto:${company.email}?subject=${encodeURIComponent(page.inquirySubject)}`}
                 className="text-sm font-semibold text-ink-2 hover:text-marigold"
@@ -308,6 +310,28 @@ export default async function KeywordLandingPage({
           >
             Hemp &amp; cannabis farmland →
           </Link>
+          {(page.category === "seed-food" || page.category === "fibre") && (
+            <>
+              <Link
+                href={
+                  page.slug === "allo-fibre-nepal"
+                    ? "/learn/allo-himalayan-nettle-fibre/"
+                    : page.category === "fibre"
+                      ? "/learn/hemp-fibre-guide/"
+                      : "/learn/bhango-hemp-seed-guide/"
+                }
+                className="font-semibold text-marigold hover:text-ink"
+              >
+                Buyer&apos;s guide →
+              </Link>
+              <Link href="/export-hemp-to-india/" className="font-semibold text-marigold hover:text-ink">
+                Buying for India →
+              </Link>
+              <Link href="/export-hemp-to-china/" className="font-semibold text-marigold hover:text-ink">
+                Buying for China →
+              </Link>
+            </>
+          )}
         </div>
       </section>
 

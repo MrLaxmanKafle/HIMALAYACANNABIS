@@ -13,6 +13,7 @@ export function useLeadSubmit() {
     const result = await submitLead(lead);
     setState(result);
     if (result === "sent") form.reset();
+    return result;
   }
   return { state, send };
 }

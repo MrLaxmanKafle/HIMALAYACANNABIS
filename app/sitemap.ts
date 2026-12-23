@@ -14,7 +14,7 @@ const base = "https://himalayacannabis.com";
 // Real content-change dates. Google ignores (and distrusts) a sitemap whose
 // lastmod is "now" on every URL at every build, so these are set by hand when
 // the underlying content actually changes — not stamped from build time.
-const CONTENT_UPDATED = "2026-12-18";
+const CONTENT_UPDATED = "2026-12-23";
 
 type Entry = { path: string; lastmod: string; priority: number; images?: string[] };
 
@@ -36,6 +36,7 @@ const staticRoutes: Entry[] = [
   { path: "/careers", lastmod: CONTENT_UPDATED, priority: 0.5 },
   { path: "/volunteer", lastmod: CONTENT_UPDATED, priority: 0.5 },
   { path: "/ne", lastmod: CONTENT_UPDATED, priority: 0.7 },
+  { path: "/ne/shop", lastmod: CONTENT_UPDATED, priority: 0.7 },
   { path: "/learn", lastmod: CONTENT_UPDATED, priority: 0.8 },
   { path: "/nepal-cannabis-tracker", lastmod: trackerUpdated, priority: 0.9 },
   { path: "/nepal-cannabis-news", lastmod: newsUpdated, priority: 0.9 },

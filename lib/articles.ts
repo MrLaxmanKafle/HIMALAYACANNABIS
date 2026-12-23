@@ -502,4 +502,197 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: "bhango-hemp-seed-guide",
+    title: "Bhango: A Buyer's Guide to Himalayan Hemp Seed",
+    metaTitle: "Bhango (Hemp Seed) — Uses, Grades & Buying Guide | Nepal",
+    description:
+      "What bhango (Himalayan hemp seed) is, whole vs hulled seed, what it is used for, the THC limits food buyers are held to, and how to buy it wholesale from Nepal.",
+    keywords: [
+      "bhango",
+      "भाङ्गो",
+      "hemp seed Nepal",
+      "buy hemp seed wholesale",
+      "whole hemp seed vs hulled",
+      "hemp seed THC limit",
+      "Himalayan hemp seed",
+    ],
+    date: "2026-12-23",
+    answer:
+      "Bhango (भाङ्गो) is the seed of the hemp plant, a traditional food in Nepal's hills. It is not intoxicating. Buyers order it whole for roasting, pressing or animal feed, or hulled (hemp hearts) for food. Food markets cap THC: India's FSSAI allows at most 5 mg/kg in hemp seed.",
+    lede:
+      "In Nepali hill kitchens, roasted bhango ground into achar is everyday food. For buyers abroad it is a protein- and omega-rich seed with a mountain origin. Here is what to specify when you order it.",
+    keyPoints: [
+      "Bhango is hemp seed: a food, not a drug. Seeds carry only trace cannabinoids.",
+      "Whole seed suits roasting, oil pressing and feed; hulled seed (hemp hearts) suits food brands.",
+      "Food rules cap THC. India's FSSAI: 5 mg/kg in hemp seed, 10 mg/kg in hemp seed oil.",
+      "Ask every supplier for a lot certificate of analysis covering THC, moisture and contaminants.",
+    ],
+    sections: [
+      {
+        h: "What bhango is",
+        ps: [
+          "Bhango is the seed of Cannabis sativa as it grows across Nepal's mid-hills. Families roast it and grind it with chilli, salt and lemon into bhango ko achar, eaten with rice or dhido. The seed itself contains only trace amounts of THC; the intoxicating compounds sit in the flowering tops, not the seed.",
+          "Hulled hemp seed is about a third protein and almost half fat by weight: India's food standard sets minimums of 30% protein and 45% fat for it. The fat is mostly polyunsaturated, which is why cold-pressed hemp seed oil is valued for its omega-6 and omega-3 content.",
+        ],
+      },
+      {
+        h: "Whole or hulled: which to order",
+        ps: [
+          "Whole seed keeps its shell. It stores longer, roasts well, and is what oil presses and feed mills want. Hulled seed, often sold as hemp hearts, has the shell removed and is what food and snack brands put in bars, cereals and smoothies.",
+          "Some markets only accept one form. India's FSSAI standard defines food-grade hemp seed as hulled and non-viable, so an Indian food importer should order hulled seed. Tell us your end use and destination and we quote the form that will clear.",
+        ],
+      },
+      {
+        h: "What to check before you buy",
+        ps: [
+          "Ask for a certificate of analysis on the lot you will receive, not a generic sheet. It should show total THC in mg/kg, moisture, and screens for heavy metals and microbes. Hemp takes up metals from soil, so where the crop was grown matters as much as how it was cleaned.",
+          "Agree the grade (cleaned, sorted, hulled or whole), the moisture ceiling, the packing (25 kg bags are common), and the documents your customs will ask for. Our India and China buyer guides list those documents country by country.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Does bhango get you high?",
+        a: "No. Bhango is hemp seed, which carries only trace cannabinoids. Food standards cap THC in hemp seed at a few milligrams per kilogram, far below any intoxicating level.",
+      },
+      {
+        q: "What is the difference between bhango and hemp hearts?",
+        a: "Bhango is usually the whole seed with its shell. Hemp hearts are the same seed with the shell removed: softer, quicker to use in food, and the form India's FSSAI standard covers.",
+      },
+      {
+        q: "Can I buy bhango wholesale from Nepal?",
+        a: "Yes. Himalaya Cannabis supplies hemp seed wholesale and for export. Send the quantity, form and destination through the quote form at himalayacannabis.com/quote for a written price.",
+      },
+    ],
+  },
+  {
+    slug: "hemp-fibre-guide",
+    title: "Raw Hemp Fibre: What It Is and How to Buy It",
+    metaTitle: "Raw Hemp Fibre — Uses, Grades & How to Buy from Nepal",
+    description:
+      "How hemp bast fibre is made, what it is used for, the grades buyers specify, and what to agree with a supplier when you buy raw hemp fibre from Nepal.",
+    keywords: [
+      "raw hemp fibre",
+      "hemp fiber supplier",
+      "buy hemp fibre",
+      "hemp bast fibre",
+      "hemp fibre Nepal",
+      "hemp fibre grades",
+    ],
+    date: "2026-12-23",
+    answer:
+      "Raw hemp fibre is the long bast fibre stripped from the hemp stalk after retting. It is spun into yarn for cloth, twisted into rope and twine, and used in paper and composites. Buyers specify fibre length, cleanliness, colour and moisture. It trades as true hemp under HS heading 5302.",
+    lede:
+      "Hemp fibre is one of the oldest textiles in the Himalaya and one of the most wanted natural fibres in sustainable fashion today. A practical guide for buyers.",
+    keyPoints: [
+      "Bast fibre comes from the outer stalk; the woody core (hurd) is a separate product.",
+      "Retting loosens fibre from the stalk; decortication or hand-stripping separates it.",
+      "Buyers specify length, cleanliness, colour and moisture, and the bale size.",
+      "Hemp fibre trades under HS 5302 (true hemp, raw or processed but not spun).",
+    ],
+    sections: [
+      {
+        h: "From stalk to fibre",
+        ps: [
+          "The hemp stalk has two parts: long bast fibres in the outer bark, and a woody core called hurd. After harvest the stalks are retted (left in the field or soaked in water so microbes loosen the bond between fibre and core), dried, and then broken and scutched by hand or decorticated by machine. What comes off is raw bast fibre, ready to be hackled, softened and spun.",
+          "In Nepal's far-western hills this has been done by hand for generations, which is why Nepali hemp cloth and rope carry a craft story that machine-processed fibre does not.",
+        ],
+      },
+      {
+        h: "What it is used for",
+        ps: [
+          "Long, clean fibre goes to spinning for yarn and woven cloth. Shorter or coarser fibre goes to rope, twine, bags, paper pulp, insulation and natural-fibre composites. Many brands blend hemp with cotton, wool or allo to soften the hand while keeping hemp's strength.",
+        ],
+      },
+      {
+        h: "What to agree with a supplier",
+        ps: [
+          "Fibre length and grade, how clean it is (free of hurd and dust), colour, moisture at dispatch, and bale or bundle size. For export, add the documents: a phytosanitary certificate is the usual minimum, and the consignment must be free of soil and seeds. Hemp fibre is classified as true hemp under HS heading 5302.",
+          "Ask for a sample before a full order. Fibre from different villages and seasons varies, and a sample is the only way to see whether it suits your spinning line.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What is the HS code for raw hemp fibre?",
+        a: "Heading 5302: true hemp (Cannabis sativa L.), raw or processed but not spun. National subheadings vary, so confirm the full code with your customs broker.",
+      },
+      {
+        q: "Is hemp fibre legal to import?",
+        a: "Most countries treat raw hemp fibre as an ordinary plant fibre that needs a phytosanitary certificate. It contains no meaningful cannabinoids. Check your own country's rules; our India and China guides cover those two markets.",
+      },
+      {
+        q: "Can I get a sample of Nepali hemp fibre?",
+        a: "Yes. Ask for a sample with your quote at himalayacannabis.com/quote and tell us the end use, so we send the grade that fits.",
+      },
+    ],
+  },
+  {
+    slug: "allo-himalayan-nettle-fibre",
+    title: "Allo: The Himalayan Nettle Fibre",
+    metaTitle: "Allo Fibre (Himalayan Giant Nettle) — Guide for Buyers | Nepal",
+    description:
+      "What allo (Girardinia diversifolia) is, where it grows in Nepal, how the fibre is made, what it is used for, and how textile buyers source it.",
+    keywords: [
+      "allo fibre",
+      "allo Nepal",
+      "Himalayan nettle fibre",
+      "Girardinia diversifolia",
+      "nettle fabric",
+      "allo yarn wholesale",
+    ],
+    date: "2026-12-23",
+    answer:
+      "Allo is the Himalayan giant nettle (Girardinia diversifolia), which grows wild in Nepal's hill forests between about 1,200 and 3,000 metres. Its bark gives a long, strong, lustrous fibre that is hand-processed into yarn for cloth, bags, rugs and accessories, and exported to more than 70 countries.",
+    lede:
+      "Allo is Nepal's other bast fibre: a wild nettle gathered from community forests, cooked and beaten by hand into a fibre that buyers in Japan, Europe and North America seek out.",
+    keyPoints: [
+      "Allo is Girardinia diversifolia, the Himalayan giant nettle, a wild forest plant.",
+      "It grows in moist forest shade at roughly 1,200 to 3,000 metres.",
+      "Fibre is made by drying, soaking, boiling with ash and beating the bark.",
+      "Allo products were exported to more than 70 countries in fiscal 2020/21.",
+    ],
+    sections: [
+      {
+        h: "Where allo comes from",
+        ps: [
+          "Allo grows in moist, shaded soil under deciduous forest in Nepal's hill districts, from about 1,200 to 3,000 metres. Most of it is gathered from community forests rather than farmed, because wild stands are still plentiful. Districts known for allo include Parbat, Rolpa, Sindhupalchok and Mugu.",
+        ],
+      },
+      {
+        h: "How the fibre is made",
+        ps: [
+          "Collectors cut the stems and sun-dry them, then soak the bark. It is boiled with wood ash and local clays, beaten with a wooden paddle, washed and dried into fibre. Machines can now do part of this, but most allo is still processed by hand by households who spin it into thread.",
+        ],
+      },
+      {
+        h: "Uses and market",
+        ps: [
+          "Allo yarn becomes woven cloth, jackets, shawls, bags, rugs, purses and shoes, often blended with wool or hemp. Nepal's allo sector reported exports to more than 70 countries, including the USA, Japan, Germany and Canada, in fiscal 2020/21, with around 5,270 households benefiting directly.",
+          "For a brand, allo's appeal is its story as much as its hand: a wild Himalayan plant, harvested from community forests and processed by the families who live there.",
+        ],
+      },
+      {
+        h: "Buying allo",
+        ps: [
+          "Specify whether you want raw fibre, hand-spun thread or woven fabric, the colour (natural or dyed), and the volume. Raw fibre ships with a phytosanitary certificate. Ask for a sample first: hand-processed fibre varies between villages and seasons.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is allo the same as hemp?",
+        a: "No. Allo is the Himalayan giant nettle (Girardinia diversifolia), a different plant from hemp (Cannabis sativa). Both give strong bast fibres and are often blended in Nepali textiles.",
+      },
+      {
+        q: "Does allo sting?",
+        a: "The living plant has stinging hairs, which is why collectors handle it with care. The processed fibre and yarn do not sting.",
+      },
+      {
+        q: "Can I buy allo fibre wholesale?",
+        a: "Yes. Himalaya Cannabis supplies allo fibre wholesale and for export. Send the form, quantity and destination at himalayacannabis.com/quote for a written price.",
+      },
+    ],
+  },
 ];
