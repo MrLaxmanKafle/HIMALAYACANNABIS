@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image", title, description },
-  alternates: { canonical: "/shop" },
+  alternates: { canonical: "/shop", languages: { en: "/shop", ne: "/ne/shop" } },
 };
 
 /** Goods a buyer can order today — land and advisory services live elsewhere. */
@@ -78,7 +78,7 @@ const faq = [
   },
   {
     q: "Do you export outside Nepal?",
-    a: "Yes, export enquiries are welcome. Hemp seed and fibre cross borders under the destination country's rules, and some countries restrict them, so we confirm what your market requires before we quote.",
+    a: "Yes, export enquiries are welcome. Hemp seed and fibre cross borders under the destination country's rules, and some countries restrict them, so we confirm what your market requires before we quote. Our India and China buyer guides list the rules and documents for those two markets.",
   },
   {
     q: "Are the product photos of your own stock?",
@@ -287,6 +287,33 @@ export default function ShopPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Buyer guides */}
+      <section className="border-t border-line-2">
+        <div className="mx-auto max-w-6xl px-5 py-14">
+          <h2 className="text-2xl font-bold">Buyer guides</h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["/export-hemp-to-india/", "Buying for India", "FSSAI rules, importer licences, documents, route"],
+              ["/export-hemp-to-china/", "Buying for China", "GACC registration, fibre first, what is not allowed"],
+              ["/learn/bhango-hemp-seed-guide/", "Bhango, the hemp seed", "Whole or hulled, THC limits, what to check"],
+              ["/learn/hemp-fibre-guide/", "Raw hemp fibre", "How it is made, grades, what to agree"],
+              ["/learn/allo-himalayan-nettle-fibre/", "Allo nettle fibre", "Where it grows, how it is made, uses"],
+              ["/ne/shop/", "नेपालीमा पसल", "Shop in Nepali"],
+            ].map(([href, t, d]) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="block h-full rounded-xl border border-line p-5 transition-colors hover:border-ink"
+                >
+                  <p className="font-bold text-ink">{t} →</p>
+                  <p className="mt-1 text-sm text-ink-2">{d}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

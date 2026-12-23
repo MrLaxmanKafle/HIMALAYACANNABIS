@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { LeadSubmitButton, useLeadSubmit } from "@/components/LeadSubmit";
 import { landingPages } from "@/lib/landing";
+import { clearBasket, removeFromBasket, useQuoteBasket } from "@/lib/quote-basket";
 
 const countries = [
   "United States", "Canada", "United Kingdom", "Germany", "France", "Netherlands",
@@ -39,19 +40,26 @@ export default function RfqForm() {
   const [timeline, setTimeline] = useState(timelines[0]);
   const [volumeUnit, setVolumeUnit] = useState(volumeUnits[0]);
   const { state, send } = useLeadSubmit();
+  const basket = useQuoteBasket()
+    .map((slug) => landingPages.find((p) => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const basketNames = basket.map((p) => p.h1);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const companyName = data.get("company") || data.get("name");
-    const subject = `[RFQ] ${companyName} — ${data.get("product")} — ${country}`;
+    const products = [...basketNames, String(data.get("product") ?? "").trim()]
+      .filter(Boolean)
+      .join("; ");
+    const subject = `[RFQ] ${companyName} — ${products} — ${country}`;
     const body = [
       `Company / organisation: ${data.get("company") || "—"}`,
       `Contact name: ${data.get("name")}`,
       `Email: ${data.get("email")}`,
       `Destination country: ${country}`,
       "",
-      `Product(s) of interest: ${data.get("product")}`,
+      `Product(s) of interest: ${products}`,
       `Target volume: ${data.get("volume") || "—"} ${volumeUnit}`,
       `Timeline: ${timeline}`,
       `End use / application: ${data.get("application") || "—"}`,
@@ -62,7 +70,10 @@ export default function RfqForm() {
     send(
       { subject, body, name: String(data.get("name") ?? ""), email: String(data.get("email") ?? "") },
       e.currentTarget
-    );
+    ).then((result) => {
+      // Empty the list only once the enquiry has actually gone.
+      if (result === "sent") clearBasket();
+    });
   }
 
   return (
@@ -98,10 +109,36 @@ export default function RfqForm() {
           </select>
         </label>
 
+        {basket.length > 0 && (
+          <div className="sm:col-span-2">
+            <span className="text-sm font-medium text-ink-2">Your quote list</span>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {basket.map((p) => (
+                <li
+                  key={p.slug}
+                  className="flex items-center gap-2 rounded-full border border-leaf/60 bg-leaf/10 py-1 pl-3 pr-1.5 text-sm text-ink"
+                >
+                  {p.h1}
+                  <button
+                    type="button"
+                    onClick={() => removeFromBasket(p.slug)}
+                    aria-label={`Remove ${p.h1}`}
+                    className="rounded-full px-1.5 text-ink-3 hover:text-ink"
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <label className="block sm:col-span-2">
-          <span className="text-sm font-medium text-ink-2">Product(s) of interest *</span>
+          <span className="text-sm font-medium text-ink-2">
+            {basket.length > 0 ? "Anything else?" : "Product(s) of interest *"}
+          </span>
           <input
-            required
+            required={basket.length === 0}
             name="product"
             value={product}
             onChange={(e) => setProduct(e.target.value)}

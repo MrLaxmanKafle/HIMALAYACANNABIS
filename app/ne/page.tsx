@@ -101,6 +101,20 @@ export default function NepaliPage() {
             वेलनेस र आयुर्वेदिक उत्पादनसम्म। प्रत्येक उत्पादन प्रमाणित
             प्रयोगशालाबाट परीक्षण गरिन्छ। मनोरञ्जनात्मक कारोबार गरिँदैन।
           </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              href="/ne/shop/"
+              className="rounded-full bg-marigold px-7 py-3 font-semibold text-ground transition-colors hover:bg-ink"
+            >
+              पसल हेर्नुहोस्
+            </Link>
+            <Link
+              href="/quote/"
+              className="rounded-full border border-line px-7 py-3 font-medium text-ink transition-colors hover:border-ink"
+            >
+              मूल्य माग्नुहोस्
+            </Link>
+          </div>
         </div>
       </section>
 

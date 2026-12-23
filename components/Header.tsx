@@ -1,5 +1,6 @@
 "use client";
 
+import { QuoteBasketLink } from "@/components/AddToQuote";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -210,6 +211,7 @@ export default function Header() {
             </Link>
           </nav>
 
+          <QuoteBasketLink />
           <Link
             href="/quote/"
             className="shrink-0 rounded-full bg-marigold px-5 py-2 text-sm font-semibold text-ground transition-colors hover:bg-ink"
@@ -219,6 +221,9 @@ export default function Header() {
         </div>
 
         {/* Mobile toggle */}
+        <div className="ml-auto lg:hidden">
+          <QuoteBasketLink />
+        </div>
         <button
           type="button"
           className="rounded-md p-2 text-ink-2 hover:text-ink lg:hidden"

@@ -7,6 +7,7 @@ import { landingPages, type LandingCategory } from "@/lib/landing";
 import { productCategories } from "@/lib/nav";
 import { photoFor, photoSrc, photoSrcSet } from "@/lib/images";
 import { priceLine } from "@/lib/pricing";
+import { AddToQuoteButton } from "@/components/AddToQuote";
 
 const STATUS_LABEL: Record<string, string> = {
   available: "Available",
@@ -191,9 +192,7 @@ export default function ShopGrid() {
                         >
                           {p.status === "available" ? "Get a price" : "Register interest"}
                         </Link>
-                        <Link href={href} className="text-sm font-semibold text-ink-2 hover:text-marigold">
-                          Details →
-                        </Link>
+                        <AddToQuoteButton slug={p.slug} />
                       </div>
                     </div>
                   </div>
