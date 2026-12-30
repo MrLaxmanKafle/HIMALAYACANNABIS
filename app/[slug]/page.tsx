@@ -314,11 +314,9 @@ export default async function KeywordLandingPage({
             <>
               <Link
                 href={
-                  page.slug === "allo-fibre-nepal"
-                    ? "/learn/allo-himalayan-nettle-fibre/"
-                    : page.category === "fibre"
-                      ? "/learn/hemp-fibre-guide/"
-                      : "/learn/bhango-hemp-seed-guide/"
+                  page.category === "fibre"
+                    ? "/learn/hemp-fibre-guide/"
+                    : "/learn/bhango-hemp-seed-guide/"
                 }
                 className="font-semibold text-marigold hover:text-ink"
               >

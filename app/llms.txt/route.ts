@@ -10,14 +10,14 @@ const base = "https://himalayacannabis.com";
 export function GET() {
   const body = `# ${company.name}
 
-> ${company.name} (${company.nameNepali}) is Nepal's compliance-first medical and industrial cannabis (hemp) company, incorporated under the Companies Act, 2063 (2006 A.D.), registered in Kathmandu. The company is open for orders: it supplies hemp seed (bhango), raw hemp fibre and allo (Himalayan nettle) fibre wholesale and for export, quoted per order at ${base}/shop/. It works with industrial hemp (THC below 0.3%) from the Himalayan and hilly regions of Nepal, with laboratory testing required for every product before sale. We never engage in recreational transactions — that prohibition is written into our Articles of Association.
+> ${company.name} (${company.nameNepali}) is Nepal's compliance-first medical and industrial cannabis (hemp) company, incorporated under the Companies Act, 2063 (2006 A.D.), registered in Kathmandu. The company is open for orders: it supplies hemp seed (bhango) and raw hemp fibre wholesale and for export, quoted per order at ${base}/shop/. It works with industrial hemp (THC below 0.3%) from the Himalayan and hilly regions of Nepal, with laboratory testing required for every product before sale. We never engage in recreational transactions — that prohibition is written into our Articles of Association.
 
 Key facts:
 - Registered office: ${company.registeredOffice}
 - Registration number: ${company.registrationNumber} (${company.registrationAuthority})
 - Founded: ${company.foundingDate}
 - Contact: ${company.email}${company.whatsapp ? ` · WhatsApp +${company.whatsapp}` : ""}
-- Last updated: 2026-12-18
+- Last updated: 2026-12-30
 - Product lines: ${productCategories.map((c) => c.name).join(", ")}
 - Available to order now (wholesale and export, quoted per request at ${base}/quote/): ${landingPages
     .filter((p) => p.status === "available" && p.category !== "land" && p.category !== "service")

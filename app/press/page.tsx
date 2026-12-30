@@ -36,10 +36,10 @@ export const metadata: Metadata = {
 };
 
 const shortBoilerplate =
-  "Himalaya Cannabis Pvt. Ltd. is a Nepali hemp and cannabis company registered in Kathmandu. It supplies hemp seed (bhango), raw hemp fibre and allo nettle fibre wholesale and for export, and publishes the Nepal Cannabis Law Tracker.";
+  "Himalaya Cannabis Pvt. Ltd. is a Nepali hemp and cannabis company registered in Kathmandu. It supplies hemp seed (bhango) and raw hemp fibre wholesale and for export, and publishes the Nepal Cannabis Law Tracker.";
 
 const longBoilerplate =
-  "Himalaya Cannabis Pvt. Ltd. is a Nepali company incorporated in 2026 under the Companies Act, 2063, with its registered office in Kathmandu. Its work covers Himalayan natural fibre including allo and hemp textiles, hemp seed oil and foods, and the licensed cultivation and processing of medical and industrial hemp as Nepal's legal framework comes into force. The company publishes the Nepal Cannabis Law Tracker and Nepal Cannabis News, English-language records of the country's cannabis regulation. Its Articles of Association prohibit any transaction for recreational purposes.";
+  "Himalaya Cannabis Pvt. Ltd. is a Nepali company incorporated in 2026 under the Companies Act, 2063, with its registered office in Kathmandu. Its work covers Himalayan hemp fibre and textiles, hemp seed oil and foods, and the licensed cultivation and processing of medical and industrial hemp as Nepal's legal framework comes into force. The company publishes the Nepal Cannabis Law Tracker and Nepal Cannabis News, English-language records of the country's cannabis regulation. Its Articles of Association prohibit any transaction for recreational purposes.";
 
 const facts = [
   { label: "Company name", value: company.name },
@@ -56,7 +56,7 @@ const topics = [
   "The Supreme Court's 2026 order on cannabis regulation and its deadline",
   "Gandaki Province's cannabis act and what has to happen before a licence can issue",
   "What Nepal can and cannot lawfully export today",
-  "Allo, hemp fibre and the hill households that process them",
+  "Hemp fibre and the hill households that process them",
   "The history of cannabis in Nepal before and after 1973",
   "How Nepal compares with neighbouring hemp jurisdictions",
 ];

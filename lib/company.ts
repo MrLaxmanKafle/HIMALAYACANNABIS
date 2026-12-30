@@ -54,7 +54,6 @@ export const company = {
     "hemp seed (bhango)",
     "CBD wellness products",
     "THC and CBD testing",
-    "allo (Himalayan nettle) fibre",
     "cannabis licensing in Nepal",
     "hemp farmland and land leasing",
   ],

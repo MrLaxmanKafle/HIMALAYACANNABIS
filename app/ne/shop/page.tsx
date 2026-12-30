@@ -8,14 +8,14 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 
 const BASE = "https://himalayacannabis.com";
 
-const title = "पसल — भाङ्गो, भाङको रेसा र अल्लो थोक बिक्री";
+const title = "पसल — भाङ्गो र भाङको रेसा थोक बिक्री";
 const description =
-  "हिमालय क्यानाबिसबाट भाङ्गो (भाङको बीउ), भाङको काँचो रेसा र अल्लोको रेसा थोक तथा निर्यातका लागि किन्नुहोस्। परिमाण र गन्तव्य पठाउनुहोस्, लिखित मूल्य पाउनुहोस्।";
+  "हिमालय क्यानाबिसबाट भाङ्गो (भाङको बीउ) र भाङको काँचो रेसा थोक तथा निर्यातका लागि किन्नुहोस्। परिमाण र गन्तव्य पठाउनुहोस्, लिखित मूल्य पाउनुहोस्।";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | हिमालय क्यानाबिस` },
   description,
-  keywords: ["भाङ्गो किन्ने", "भाङ्गो थोक", "भाङको रेसा", "अल्लो रेसा", "अल्लो धागो", "हिमालय क्यानाबिस पसल"],
+  keywords: ["भाङ्गो किन्ने", "भाङ्गो थोक", "भाङको रेसा", "हिमालय क्यानाबिस पसल"],
   openGraph: { title, description, url: `${BASE}/ne/shop/`, type: "website", locale: "ne_NP" },
   alternates: { canonical: "/ne/shop", languages: { en: "/shop", ne: "/ne/shop" } },
 };
@@ -29,10 +29,6 @@ const nepali: Record<string, { name: string; text: string }> = {
   "hemp-fabric-nepal": {
     name: "भाङको काँचो रेसा",
     text: "धागो कात्न, कपडा बुन्न, डोरी र हस्तकलाका लागि भाङको बोक्राबाट निकालिएको रेसा।",
-  },
-  "allo-fibre-nepal": {
-    name: "अल्लोको रेसा",
-    text: "हिमाली सिस्नु (अल्लो) को बलियो र चम्किलो रेसा — कपडा, झोला, गलैँचा र धागोका लागि।",
   },
 };
 
@@ -56,7 +52,7 @@ const faq = [
   },
   {
     q: "के तपाईं सीबीडी वा गाँजा बेच्नुहुन्छ?",
-    a: "होइन। हामी भाङ्गो, भाङको रेसा र अल्लोको रेसा बेच्छौं। मनोरञ्जनात्मक गाँजाको कारोबार गरिँदैन।",
+    a: "होइन। हामी भाङ्गो र भाङको रेसा बेच्छौं। मनोरञ्जनात्मक गाँजाको कारोबार गरिँदैन।",
   },
 ];
 
@@ -114,7 +110,7 @@ export default function NepaliShopPage() {
             हिमालयको भाङ, सिधै नेपालबाट
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
-            {company.nameNepali} ले भाङ्गो (भाङको बीउ), भाङको काँचो रेसा र अल्लोको रेसा
+            {company.nameNepali} ले भाङ्गो (भाङको बीउ) र भाङको काँचो रेसा
             थोक तथा निर्यातका लागि बिक्री गर्छ। मूल्य परिमाण र गन्तव्यअनुसार प्रत्येक
             अर्डरमा तय हुन्छ।
           </p>
@@ -139,7 +135,7 @@ export default function NepaliShopPage() {
 
       <section className="mx-auto max-w-6xl px-5 py-14" lang="ne">
         <h2 className="text-2xl font-bold">अहिले बिक्रीमा</h2>
-        <ul className="mt-6 grid gap-6 md:grid-cols-3">
+        <ul className="mt-6 grid gap-6 md:grid-cols-2">
           {onSale.map((p) => {
             const photo = photoFor(p);
             const np = nepali[p.slug];
@@ -150,7 +146,7 @@ export default function NepaliShopPage() {
                   <img
                     src={photoSrc(photo, 500)}
                     srcSet={photoSrcSet(photo)}
-                    sizes="(min-width: 768px) 360px, 100vw"
+                    sizes="(min-width: 768px) 560px, 100vw"
                     alt={photo.alt}
                     width={photo.width}
                     height={photo.height}

@@ -53,7 +53,7 @@ export const audiences: { who: string; p: string }[] = [
   },
   {
     who: "For foreign buyers and investors",
-    p: "This is the first federal instrument to address cannabis export and import directly. It is a reason to open conversations and a poor reason to sign supply contracts: until the regulations are published, nobody can tell you what a compliant export from Nepal looks like. Fibre such as allo, which is not a controlled plant, is unaffected and tradeable now.",
+    p: "This is the first federal instrument to address cannabis export and import directly. It is a reason to open conversations and a poor reason to sign supply contracts: until the regulations are published, nobody can tell you what a compliant export from Nepal looks like.",
   },
 ];
 
