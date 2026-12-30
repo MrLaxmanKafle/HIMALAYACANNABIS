@@ -254,6 +254,14 @@ export default async function KeywordLandingPage({
             >
               {page.status === "available" ? "Get a price" : "Register interest"}
             </Link>
+            {page.status === "available" && page.category !== "land" && page.category !== "service" && (
+              <Link
+                href={withSlash(`/quote?product=${page.slug}&sample=1`)}
+                className="mt-3 block text-sm font-semibold text-marigold hover:text-ink"
+              >
+                Request a sample →
+              </Link>
+            )}
           </div>
           <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-3">
             {page.offer.title}
