@@ -112,16 +112,6 @@ export const photos = {
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
-  "allo-plant": {
-    file: "Girardinia_diversifolia_01.jpg",
-    hash: "0/0f",
-    width: 1200,
-    height: 800,
-    alt: "Allo, the Himalayan giant nettle (Girardinia diversifolia), growing wild",
-    author: "Krish Dulal",
-    licence: "CC BY-SA 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
-  },
   "hemp-field": {
     file: "Industrial_hemp_field_near_Biedermannsdorf_in_Lower_Austria,_Austria-field_VD_SE_hover_PNr°1281.jpg",
     hash: "d/d1",
@@ -228,7 +218,6 @@ const bySlug: Record<string, PhotoKey> = {
   "hemp-press-cake-nepal": "hemp-powder",
   "hemp-fabric-nepal": "hemp-fibre", // raw fibre is what ships today
   "hemp-clothing-manufacturer-nepal": "hemp-fabric",
-  "allo-fibre-nepal": "allo-plant",
   "hemp-face-oil-nepal": "botanical-oil",
   "hemp-hair-oil-nepal": "botanical-oil",
   "hemp-massage-oil-nepal": "botanical-oil",

@@ -9,6 +9,6 @@ export default async function Image() {
   return renderOgImage({
     eyebrow: "Shop — Nepali",
     title: "Himalaya Cannabis Pvt. Ltd.",
-    description: "Hemp seed (bhango), raw hemp fibre and allo fibre, wholesale and export.",
+    description: "Hemp seed (bhango) and raw hemp fibre, wholesale and export.",
   });
 }

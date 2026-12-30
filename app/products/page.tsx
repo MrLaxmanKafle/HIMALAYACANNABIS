@@ -47,7 +47,6 @@ const relatedLinks: Record<string, { href: string; label: string }[]> = {
       href: "/hemp-clothing-manufacturer-nepal/",
       label: "Clothing manufacturing →",
     },
-    { href: "/allo-fibre-nepal/", label: "Allo & natural bast fibre →" },
   ],
   "seed-food": [
     { href: "/hemp-seeds-nepal/", label: "Hemp seeds (bhango) →" },

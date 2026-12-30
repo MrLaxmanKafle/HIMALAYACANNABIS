@@ -436,7 +436,7 @@ export const articles: Article[] = [
     title: "Hemp & Cannabis Glossary — Key Terms Explained",
     metaTitle: "Hemp & Cannabis Glossary Nepal — Bhango, THC, CBD & More",
     description:
-      "A plain-language glossary of hemp and cannabis terms used in Nepal — bhango, THC, CBD, industrial hemp, allo, decortication, and more.",
+      "A plain-language glossary of hemp and cannabis terms used in Nepal — bhango, THC, CBD, industrial hemp, decortication, and more.",
     keywords: [
       "hemp glossary",
       "cannabis terms Nepal",
@@ -447,7 +447,7 @@ export const articles: Article[] = [
     ],
     date: "2026-08-11",
     answer:
-      "Bhango (भाङ्गो) is the Nepali word for hemp seed. THC is the intoxicating cannabinoid; CBD is non-intoxicating. 'Industrial hemp' is a legal category defined by THC below 0.3%, not a separate plant species. Allo is Himalayan nettle, an unrelated bast-fibre plant often blended with hemp.",
+      "Bhango (भाङ्गो) is the Nepali word for hemp seed. THC is the intoxicating cannabinoid; CBD is non-intoxicating. 'Industrial hemp' is a legal category defined by THC below 0.3%, not a separate plant species.",
     lede: "Cannabis and hemp carry a dense vocabulary — Nepali and English, botanical and legal. Here is what the terms you'll see across this site actually mean.",
     keyPoints: [
       "Bhango (भाङ्गो) is the Nepali word for hemp seed, not the plant itself.",
@@ -462,7 +462,7 @@ export const articles: Article[] = [
           "Cannabis sativa — the plant species that includes both industrial hemp and higher-THC drug-type cannabis; the difference between them is chemistry, not botany.",
           "Hemp — the common name for cannabis grown and regulated for its low THC content (below 0.3% under most industrial frameworks, including Nepal's), used for fibre, seed, and CBD.",
           "Cultivar — a cultivated variety of the plant bred for specific traits: fibre yield, seed yield, or cannabinoid content.",
-          "Bast fibre — the strong outer fibre found in the stems of hemp and related plants (allo, jute, banana); the source of textile-grade hemp fibre.",
+          "Bast fibre — the strong outer fibre found in the stems of hemp and other fibre plants such as jute; the source of textile-grade hemp fibre.",
         ],
       },
       {
@@ -477,7 +477,6 @@ export const articles: Article[] = [
         h: "Nepali & regional terms",
         ps: [
           "Bhango (भाङ्गो) — the Nepali word for hemp seed, traditionally roasted and ground into achar in Himalayan hill kitchens. It refers to the seed, not the plant or any intoxicating compound.",
-          "Allo — the Nepali name for Himalayan nettle (Girardinia diversifolia), an unrelated bast-fibre plant long hand-processed in Nepal's hills, often blended with hemp fibre in textiles.",
           "Ganja (गाँजा) — the Nepali legal and common term for cannabis, used in the Narcotic Drugs (Control) Act and in everyday speech alike.",
         ],
       },
@@ -602,7 +601,7 @@ export const articles: Article[] = [
       {
         h: "What it is used for",
         ps: [
-          "Long, clean fibre goes to spinning for yarn and woven cloth. Shorter or coarser fibre goes to rope, twine, bags, paper pulp, insulation and natural-fibre composites. Many brands blend hemp with cotton, wool or allo to soften the hand while keeping hemp's strength.",
+          "Long, clean fibre goes to spinning for yarn and woven cloth. Shorter or coarser fibre goes to rope, twine, bags, paper pulp, insulation and natural-fibre composites. Many brands blend hemp with cotton or wool to soften the hand while keeping hemp's strength.",
         ],
       },
       {
@@ -625,73 +624,6 @@ export const articles: Article[] = [
       {
         q: "Can I get a sample of Nepali hemp fibre?",
         a: "Yes. Ask for a sample with your quote at himalayacannabis.com/quote and tell us the end use, so we send the grade that fits.",
-      },
-    ],
-  },
-  {
-    slug: "allo-himalayan-nettle-fibre",
-    title: "Allo: The Himalayan Nettle Fibre",
-    metaTitle: "Allo Fibre (Himalayan Giant Nettle) — Guide for Buyers | Nepal",
-    description:
-      "What allo (Girardinia diversifolia) is, where it grows in Nepal, how the fibre is made, what it is used for, and how textile buyers source it.",
-    keywords: [
-      "allo fibre",
-      "allo Nepal",
-      "Himalayan nettle fibre",
-      "Girardinia diversifolia",
-      "nettle fabric",
-      "allo yarn wholesale",
-    ],
-    date: "2026-12-23",
-    answer:
-      "Allo is the Himalayan giant nettle (Girardinia diversifolia), which grows wild in Nepal's hill forests between about 1,200 and 3,000 metres. Its bark gives a long, strong, lustrous fibre that is hand-processed into yarn for cloth, bags, rugs and accessories, and exported to more than 70 countries.",
-    lede:
-      "Allo is Nepal's other bast fibre: a wild nettle gathered from community forests, cooked and beaten by hand into a fibre that buyers in Japan, Europe and North America seek out.",
-    keyPoints: [
-      "Allo is Girardinia diversifolia, the Himalayan giant nettle, a wild forest plant.",
-      "It grows in moist forest shade at roughly 1,200 to 3,000 metres.",
-      "Fibre is made by drying, soaking, boiling with ash and beating the bark.",
-      "Allo products were exported to more than 70 countries in fiscal 2020/21.",
-    ],
-    sections: [
-      {
-        h: "Where allo comes from",
-        ps: [
-          "Allo grows in moist, shaded soil under deciduous forest in Nepal's hill districts, from about 1,200 to 3,000 metres. Most of it is gathered from community forests rather than farmed, because wild stands are still plentiful. Districts known for allo include Parbat, Rolpa, Sindhupalchok and Mugu.",
-        ],
-      },
-      {
-        h: "How the fibre is made",
-        ps: [
-          "Collectors cut the stems and sun-dry them, then soak the bark. It is boiled with wood ash and local clays, beaten with a wooden paddle, washed and dried into fibre. Machines can now do part of this, but most allo is still processed by hand by households who spin it into thread.",
-        ],
-      },
-      {
-        h: "Uses and market",
-        ps: [
-          "Allo yarn becomes woven cloth, jackets, shawls, bags, rugs, purses and shoes, often blended with wool or hemp. Nepal's allo sector reported exports to more than 70 countries, including the USA, Japan, Germany and Canada, in fiscal 2020/21, with around 5,270 households benefiting directly.",
-          "For a brand, allo's appeal is its story as much as its hand: a wild Himalayan plant, harvested from community forests and processed by the families who live there.",
-        ],
-      },
-      {
-        h: "Buying allo",
-        ps: [
-          "Specify whether you want raw fibre, hand-spun thread or woven fabric, the colour (natural or dyed), and the volume. Raw fibre ships with a phytosanitary certificate. Ask for a sample first: hand-processed fibre varies between villages and seasons.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Is allo the same as hemp?",
-        a: "No. Allo is the Himalayan giant nettle (Girardinia diversifolia), a different plant from hemp (Cannabis sativa). Both give strong bast fibres and are often blended in Nepali textiles.",
-      },
-      {
-        q: "Does allo sting?",
-        a: "The living plant has stinging hairs, which is why collectors handle it with care. The processed fibre and yarn do not sting.",
-      },
-      {
-        q: "Can I buy allo fibre wholesale?",
-        a: "Yes. Himalaya Cannabis supplies allo fibre wholesale and for export. Send the form, quantity and destination at himalayacannabis.com/quote for a written price.",
       },
     ],
   },

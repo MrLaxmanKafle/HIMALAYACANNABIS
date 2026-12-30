@@ -430,26 +430,25 @@ export const guides: Guide[] = [
     h1: "Buying hemp from Nepal for India: rules, documents and shipping",
     metaTitle: "Import Hemp from Nepal to India: Rules & Documents",
     description:
-      "How Indian buyers import hemp seed, raw hemp fibre and allo fibre from Nepal: FSSAI hemp seed standards, importer licences, documents, labelling and the overland route.",
+      "How Indian buyers import hemp seed and raw hemp fibre from Nepal: FSSAI hemp seed standards, importer licences, documents, labelling and the overland route.",
     keywords: [
       "import hemp seed India",
       "hemp seed supplier for India",
       "FSSAI hemp seed standard",
       "hemp fibre import India",
       "buy hemp from Nepal",
-      "allo fibre India",
       "hemp seed Nepal to India",
     ],
     lede: "India is next door, the border is open to road freight, and since 2021 hemp seed is a recognised food under FSSAI rules. Here is what an Indian buyer needs in place before the first truck leaves Nepal.",
     answer:
       "Indian buyers can import Nepali hemp fibre and hemp seed. Fibre moves as a plant product with a phytosanitary certificate. Hemp seed sold as food must meet FSSAI standard 2.16: hulled, non-viable seed with total THC at most 5 mg/kg. The Indian importer needs an IEC, an FSSAI importer licence and FICS clearance at the border.",
     published: "2026-12-23",
-    updated: "2026-12-23",
+    updated: "2026-12-30",
     sections: [
       {
         h: "What you can buy for India",
         list: [
-          "Raw hemp fibre and allo (Himalayan nettle) fibre: plant fibres for spinning, weaving, rope and composites.",
+          "Raw hemp fibre, for spinning, weaving, rope and composites.",
           "Hemp seed for food: FSSAI's standard covers hulled, non-viable seed. If your seed is for a food product, order hulled seed or tell us the end use so we quote the right form.",
           "Not for India from us: CBD or any cannabinoid extract, leaves or flowering tops. Cannabis cultivation and its products outside the food standard fall under the NDPS Act, 1985.",
         ],
@@ -518,7 +517,7 @@ export const guides: Guide[] = [
       },
       {
         q: "Do you sell CBD to India?",
-        a: "No. We supply hemp seed, hemp fibre and allo fibre. Cannabinoid extracts are not part of what we ship.",
+        a: "No. We supply hemp seed and hemp fibre. Cannabinoid extracts are not part of what we ship.",
       },
     ],
     sources: [
@@ -540,25 +539,24 @@ export const guides: Guide[] = [
     h1: "Buying hemp from Nepal for China: rules, registration and shipping",
     metaTitle: "Import Hemp from Nepal to China: Rules & Registration",
     description:
-      "What Chinese buyers need to import hemp fibre, allo fibre and hemp seed from Nepal: GACC producer registration, phytosanitary rules, the CBD ban and the overland route.",
+      "What Chinese buyers need to import hemp fibre and hemp seed from Nepal: GACC producer registration, phytosanitary rules, the CBD ban and the overland route.",
     keywords: [
       "import hemp from Nepal to China",
       "火麻仁 进口",
       "hemp seed China import",
       "GACC registration hemp seed",
       "hemp fibre China import",
-      "Himalayan nettle fibre China",
     ],
-    lede: "China grows and processes more hemp than any other country, so Chinese buyers come to Nepal for something specific: Himalayan fibre, handmade allo, and seed with a mountain origin. The rules differ sharply between fibre and food.",
+    lede: "China grows and processes more hemp than any other country, so Chinese buyers come to Nepal for something specific: Himalayan fibre, and seed with a mountain origin. The rules differ sharply between fibre and food.",
     answer:
-      "Hemp fibre and allo fibre can be imported into China with a phytosanitary certificate and pest-free, soil-free packing. Hemp seed for food is harder: since 2022 overseas producers of oilseeds, nuts and seeds must be registered with China Customs (GACC) on the recommendation of their own government. CBD is banned in Chinese cosmetics.",
+      "Hemp fibre can be imported into China with a phytosanitary certificate and pest-free, soil-free packing. Hemp seed for food is harder: since 2022 overseas producers of oilseeds, nuts and seeds must be registered with China Customs (GACC) on the recommendation of their own government. CBD is banned in Chinese cosmetics.",
     published: "2026-12-23",
-    updated: "2026-12-23",
+    updated: "2026-12-30",
     sections: [
       {
         h: "Fibre first",
         ps: [
-          "Raw hemp fibre and allo fibre are the straightforward route into China. Australia's export database for hemp fibre to China lists China's conditions as a phytosanitary certificate and consignments free from pests, soil, weed seeds and extraneous material. Tell us your spinning or weaving spec and we quote grade, bale size and moisture.",
+          "Raw hemp fibre is the straightforward route into China. Australia's export database for hemp fibre to China lists China's conditions as a phytosanitary certificate and consignments free from pests, soil, weed seeds and extraneous material. Tell us your spinning or weaving spec and we quote grade, bale size and moisture.",
         ],
       },
       {
@@ -597,7 +595,7 @@ export const guides: Guide[] = [
     faq: [
       {
         q: "Can I import hemp fibre from Nepal into China?",
-        a: "Yes. Raw hemp and allo fibre ship with a phytosanitary certificate and must be free of pests, soil and weed seeds. Australia's export database for hemp fibre to China lists no import permit.",
+        a: "Yes. Raw hemp fibre ships with a phytosanitary certificate and must be free of pests, soil and weed seeds. Australia's export database for hemp fibre to China lists no import permit.",
       },
       {
         q: "Can I import hemp seed from Nepal into China?",
@@ -618,7 +616,7 @@ export const guides: Guide[] = [
     sourceNote:
       "Reviewed December 2026. China's hemp rules are set partly by province and change often; your importer and China Customs have the final word. This page is guidance, not legal advice.",
     cta: [
-      { href: "/quote/?product=allo-fibre-nepal", label: "Get a price for China" },
+      { href: "/quote/?product=hemp-fabric-nepal", label: "Get a price for China" },
       { href: "/shop/", label: "Browse the shop" },
     ],
   },

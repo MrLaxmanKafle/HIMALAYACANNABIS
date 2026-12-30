@@ -143,7 +143,7 @@ export default function RfqForm() {
             value={product}
             onChange={(e) => setProduct(e.target.value)}
             className={inputClass}
-            placeholder="e.g. Cold-pressed hemp seed oil, CBD isolate, allo fibre…"
+            placeholder="e.g. Cold-pressed hemp seed oil, raw hemp fibre…"
           />
         </label>
 

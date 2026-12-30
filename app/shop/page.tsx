@@ -10,19 +10,17 @@ import { priceLine } from "@/lib/pricing";
 
 const BASE = "https://himalayacannabis.com";
 
-const title = "Shop Hemp Seeds, Hemp Fibre & Allo Fibre — Wholesale from Nepal";
+const title = "Shop Hemp Seeds & Raw Hemp Fibre — Wholesale from Nepal";
 const description =
-  "Buy Himalayan hemp seed (bhango), raw hemp fibre and allo nettle fibre wholesale from Nepal. Every product shows its real supply status and how it is priced — request a quote by volume and destination.";
+  "Buy Himalayan hemp seed (bhango) and raw hemp fibre wholesale from Nepal. Every product shows its real supply status and how it is priced — request a quote by volume and destination.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Buy Hemp Seeds, Hemp & Allo Fibre Wholesale | Nepal" },
+  title: { absolute: "Buy Hemp Seeds & Raw Hemp Fibre Wholesale | Nepal" },
   description,
   keywords: [
     "buy hemp seeds Nepal",
     "hemp seed wholesale",
     "raw hemp fibre supplier",
-    "allo fibre Nepal",
-    "Himalayan nettle fibre",
     "bhango wholesale",
     "hemp supplier Nepal",
     "hemp price per kg",
@@ -66,7 +64,7 @@ const faq = [
   {
     q: "What can I buy from Himalaya Cannabis right now?",
     // Keep in step with the "available" statuses in lib/landing.ts.
-    a: `Available to order now: hemp seed (bhango), raw hemp fibre and allo (Himalayan nettle) fibre, plus hemp and cannabis farmland and export and licensing services. Hemp seed oil and seed foods are in development and taking reservations. Cannabinoid extracts are planned and not on sale.`,
+    a: `Available to order now: hemp seed (bhango) and raw hemp fibre, plus hemp and cannabis farmland and export and licensing services. Hemp seed oil and seed foods are in development and taking reservations. Cannabinoid extracts are planned and not on sale.`,
   },
   {
     q: "How much do hemp seeds and hemp fibre cost?",
@@ -111,7 +109,7 @@ export default function ShopPage() {
                 isPartOf: { "@id": `${BASE}/#website` },
                 about: { "@id": `${BASE}/#organization` },
                 primaryImageOfPage: photoSrc(hero, 960),
-                dateModified: "2026-12-18",
+                dateModified: "2026-12-30",
               },
               breadcrumbJsonLd([
                 { name: "Home", path: "/" },
@@ -164,8 +162,8 @@ export default function ShopPage() {
           </h1>
           {/* Answer-first: the sentence an assistant can lift as-is. */}
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
-            Himalaya Cannabis sells hemp seed (bhango), raw hemp fibre and allo
-            nettle fibre wholesale from Nepal, priced per order by volume and
+            Himalaya Cannabis sells hemp seed (bhango) and raw hemp fibre
+            wholesale from Nepal, priced per order by volume and
             destination. {landingPages.length} products, {available} available
             now, each with its real supply status.
           </p>
@@ -215,18 +213,18 @@ export default function ShopPage() {
               Request a combined quote →
             </Link>
           </div>
-          <ul className="mt-6 grid gap-6 md:grid-cols-3">
+          <ul className="mt-6 grid gap-6 md:grid-cols-2">
             {featured.map((p) => {
               const photo = photoFor(p);
               const price = priceLine(p);
               return (
                 <li key={p.slug} className="group relative overflow-hidden rounded-2xl border border-line">
-                  <div className="aspect-[4/5] w-full overflow-hidden">
+                  <div className="aspect-[4/5] w-full md:aspect-[4/3] overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
                     <img
                       src={photoSrc(photo, 960)}
                       srcSet={photoSrcSet(photo)}
-                      sizes="(min-width: 768px) 360px, 100vw"
+                      sizes="(min-width: 768px) 560px, 100vw"
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
@@ -300,7 +298,6 @@ export default function ShopPage() {
               ["/export-hemp-to-china/", "Buying for China", "GACC registration, fibre first, what is not allowed"],
               ["/learn/bhango-hemp-seed-guide/", "Bhango, the hemp seed", "Whole or hulled, THC limits, what to check"],
               ["/learn/hemp-fibre-guide/", "Raw hemp fibre", "How it is made, grades, what to agree"],
-              ["/learn/allo-himalayan-nettle-fibre/", "Allo nettle fibre", "Where it grows, how it is made, uses"],
               ["/ne/shop/", "नेपालीमा पसल", "Shop in Nepali"],
             ].map(([href, t, d]) => (
               <li key={href}>

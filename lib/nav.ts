@@ -34,7 +34,7 @@ export const productCategories: {
     key: "fibre",
     label: "Fibre & Textiles",
     hub: "/hemp-fabric-nepal/",
-    blurb: "Hemp fabric, clothing manufacturing & allo fibre",
+    blurb: "Raw hemp fibre, fabric & clothing manufacturing",
   },
   {
     key: "essential-oil",

@@ -116,7 +116,7 @@ export const landingPages: LandingPage[] = [
       {
         h: "Supply for brands and importers",
         ps: [
-          "We serve apparel and homeware brands seeking traceable natural fabric, importers of Himalayan handicraft textiles, and manufacturers blending hemp with cotton, wool, or allo. Wholesale and export supply is subject to prevailing law, with full traceability from field to fabric.",
+          "We serve apparel and homeware brands seeking traceable natural fabric, importers of Himalayan handicraft textiles, and manufacturers blending hemp with cotton or wool. Wholesale and export supply is subject to prevailing law, with full traceability from field to fabric.",
         ],
       },
     ],
@@ -126,7 +126,7 @@ export const landingPages: LandingPage[] = [
         "Raw hemp fibre and processed bast",
         "Hemp yarn — handspun and mill-spun",
         "Woven hemp cloth, natural and dyed",
-        "Hemp-blend fabrics (cotton, allo, wool)",
+        "Hemp-blend fabrics (cotton, wool)",
         "Bags, accessories, and finished goods on order",
       ],
     },
@@ -687,7 +687,6 @@ export const landingPages: LandingPage[] = [
       "hemp weaving Nepal",
       "Bajhang hemp cloth",
       "hemp fibre far west Nepal",
-      "allo hemp Nepal",
     ],
     lede: "Nepal's far west never stopped weaving hemp. Bajhang, Bajura, Darchula, Achham — this is where the craft survived prohibition. For fibre cultivation, there is no better-prepared region in the country.",
     status: "available",
@@ -715,7 +714,7 @@ export const landingPages: LandingPage[] = [
         "Weaver partnerships with committed offtake",
         "Fibre processing equipment and training",
         "Heritage-craft branding for woven goods",
-        "Blended-fibre development (hemp, allo, wool)",
+        "Blended-fibre development (hemp, wool)",
       ],
     },
     faq: [
@@ -731,64 +730,6 @@ export const landingPages: LandingPage[] = [
     inquirySubject: "[Farmland Sudurpashchim] Land inquiry",
     category: "land",
     related: ["hemp-fabric-nepal", "hemp-farmland-nepal", "hemp-clothing-manufacturer-nepal"],
-  },
-  {
-    slug: "allo-fibre-nepal",
-    h1: "Allo (Himalayan nettle) fibre processing in Nepal",
-    metaTitle: "Allo Fibre Nepal — Himalayan Nettle Fibre Processing",
-    description:
-      "Allo (Himalayan nettle), banana, and jute fibre processing from Nepal — legal, uncontrolled, available now. Yarn and processed bast for wholesale and export.",
-    keywords: [
-      "allo fibre Nepal",
-      "Himalayan nettle fibre",
-      "allo processing Nepal",
-      "natural fibre Nepal",
-      "banana fibre Nepal",
-      "jute fibre Nepal",
-      "sustainable fibre Nepal",
-    ],
-    lede: "Long before any cannabis licence, Nepal's hills were already growing fibre worth processing — allo (Himalayan nettle), banana stem, and jute. We are building the decortication, cottonising, and spinning capacity to turn household fibre into wholesale-grade yarn, starting now, with no cannabis licence required.",
-    status: "available",
-    statusNote:
-      "Available now. Allo, banana, and jute are uncontrolled natural fibres — request a quote for grades, pricing and lead time. This line needs no cannabis licence.",
-    sections: [
-      {
-        h: "Why start here",
-        ps: [
-          "Allo has been hand-processed in Nepal's hills for generations — a wild-harvested nettle fibre already established as a Nepali export product. Banana stem and jute round out a multi-bast processing line: one plant, several legal fibre streams, no licensing gate.",
-          "The same decortication, cottonising, and spinning equipment that will eventually process licensed hemp fibre runs these crops today — so the facility earns from day one instead of waiting on a cultivation licence that does not yet exist for anyone.",
-        ],
-      },
-      {
-        h: "Who this is for",
-        ps: [
-          "Household growers and gatherers with existing allo, banana fibre, or jute supply looking for a committed buyer and fair aggregation terms; textile and homeware brands wanting a traceable, sustainably grown natural fibre with a genuine Himalayan story; and exporters of natural fibre products.",
-        ],
-      },
-    ],
-    offer: {
-      title: "What we're building",
-      items: [
-        "Fibre aggregation from household and community suppliers",
-        "Decortication, cottonising, and spinning capacity",
-        "Allo, banana, and jute yarn and processed bast fibre",
-        "Committed offtake agreements for suppliers",
-        "Export documentation and consolidated shipping",
-      ],
-    },
-    faq: [
-      {
-        q: "Is allo fibre related to cannabis or hemp?",
-        a: "No. Allo is Himalayan nettle (Girardinia diversifolia) — a completely different, uncontrolled plant, already a legal Nepali export product. We process it on the same equipment line we are building for licensed hemp fibre, but allo itself needs no cannabis licence.",
-      },
-      {
-        q: "Do you buy allo, banana fibre, or jute directly from growers?",
-        a: "Yes — we are forming aggregation and offtake agreements with household and community suppliers now, ahead of full plant capacity. Contact us with your volumes and location.",
-      },
-    ],
-    inquirySubject: "[Allo & Fibre] Supply or wholesale inquiry",
-    category: "fibre",
-    related: ["hemp-fabric-nepal", "hemp-farmland-sudurpashchim", "hemp-exporter-nepal"],
   },
   {
     slug: "agri-food-testing-lab-nepal",

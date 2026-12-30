@@ -46,7 +46,7 @@ export default function HomePage() {
             <span className="text-marigold">grown right.</span>
           </h1>
           <p className="rise rise-3 mt-7 max-w-xl text-lg leading-relaxed text-ink-2">
-            Hemp seed (bhango), raw hemp fibre and allo nettle fibre from the
+            Hemp seed (bhango) and raw hemp fibre from the
             mountains of Nepal, supplied wholesale and for export — a plant the
             Himalaya has known for centuries, turned into tested fibre, food and
             wellness products.
