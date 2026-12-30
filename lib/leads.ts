@@ -6,6 +6,8 @@ export type Lead = {
   body: string;
   name: string;
   email: string;
+  /** Phone or WhatsApp number, when the visitor gave one. */
+  phone?: string;
 };
 
 export type LeadResult = "sent" | "mailto";
@@ -35,6 +37,7 @@ export async function submitLead(lead: Lead): Promise<LeadResult> {
           name: lead.name,
           email: lead.email,
           replyto: lead.email,
+          ...(lead.phone ? { phone: lead.phone } : {}),
           message: lead.body,
           page: window.location.href,
         }),

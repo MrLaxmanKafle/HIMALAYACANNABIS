@@ -7,10 +7,9 @@ import { landingPages } from "@/lib/landing";
 import { clearBasket, removeFromBasket, useQuoteBasket } from "@/lib/quote-basket";
 
 const countries = [
-  "United States", "Canada", "United Kingdom", "Germany", "France", "Netherlands",
+  "Nepal (domestic)", "India", "China", "United States", "Canada", "United Kingdom", "Germany", "France", "Netherlands",
   "Italy", "Spain", "Switzerland", "Poland", "Sweden", "Australia", "Japan",
-  "South Korea", "China", "India", "UAE", "Saudi Arabia", "Singapore",
-  "Nepal (domestic)", "Other",
+  "South Korea", "UAE", "Saudi Arabia", "Singapore", "Other",
 ];
 
 const timelines = [
@@ -23,56 +22,102 @@ const timelines = [
 
 const volumeUnits = ["kg", "tonnes", "litres", "drums (190kg)", "IBC totes (1000L)", "20ft container", "units / pieces"];
 
+type Quantity = { volume: string; unit: string };
+
+/** Rejects a value made only of spaces, which `required` lets through. */
+const NOT_BLANK = ".*\\S.*";
+
 const inputClass =
   "mt-1.5 w-full rounded-lg border border-line bg-ground-2 px-4 py-2.5 text-ink placeholder:text-ink-3 focus:border-marigold focus:outline-none";
 
+const lineInputClass =
+  "rounded-lg border border-line bg-ground-2 px-3 py-2 text-sm text-ink placeholder:text-ink-3 focus:border-marigold focus:outline-none";
+
 export default function RfqForm() {
   const searchParams = useSearchParams();
-  // Prefill from ?product=<slug>. Read once as the initial value, so whatever
-  // the visitor types afterwards is never overwritten.
-  const [product, setProduct] = useState(() => {
-    const productParam = searchParams.get("product");
-    if (!productParam) return "";
-    const match = landingPages.find((p) => p.slug === productParam);
-    return match ? match.h1 : productParam;
+  // ?product=<slug> from a "Get a price" link. A catalogue product joins the
+  // list below; anything else prefills the free-text field. Read once, so
+  // whatever the visitor changes afterwards is never overwritten.
+  const [linkedSlug, setLinkedSlug] = useState(() => {
+    const param = searchParams.get("product");
+    return landingPages.some((p) => p.slug === param) ? param : null;
   });
-  const [country, setCountry] = useState(countries[0]);
+  const [product, setProduct] = useState(() =>
+    linkedSlug ? "" : searchParams.get("product") ?? ""
+  );
+  const [wantsSample, setWantsSample] = useState(() => searchParams.get("sample") === "1");
+  const [quantities, setQuantities] = useState<Record<string, Quantity>>({});
+  const [country, setCountry] = useState("");
   const [timeline, setTimeline] = useState(timelines[0]);
   const [volumeUnit, setVolumeUnit] = useState(volumeUnits[0]);
   const { state, send } = useLeadSubmit();
-  const basket = useQuoteBasket()
+  const basketSlugs = useQuoteBasket();
+  // A product that is both linked and in the basket is one line, not two.
+  const slugs =
+    linkedSlug && !basketSlugs.includes(linkedSlug) ? [linkedSlug, ...basketSlugs] : basketSlugs;
+  const lines = slugs
     .map((slug) => landingPages.find((p) => p.slug === slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
-  const basketNames = basket.map((p) => p.h1);
+
+  function quantityFor(slug: string): Quantity {
+    return quantities[slug] ?? { volume: "", unit: volumeUnits[0] };
+  }
+
+  function setQuantity(slug: string, change: Partial<Quantity>) {
+    setQuantities((cur) => ({ ...cur, [slug]: { ...quantityFor(slug), ...change } }));
+  }
+
+  function removeLine(slug: string) {
+    if (slug === linkedSlug) setLinkedSlug(null);
+    removeFromBasket(slug);
+  }
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const companyName = data.get("company") || data.get("name");
-    const products = [...basketNames, String(data.get("product") ?? "").trim()]
-      .filter(Boolean)
-      .join("; ");
-    const subject = `[RFQ] ${companyName} — ${products} — ${country}`;
+    const field = (name: string) => String(data.get(name) ?? "").trim();
+    const other = field("product");
+    const otherVolume = field("volume");
+    const products = [...lines.map((p) => p.h1), other].filter(Boolean).join("; ");
+    const productLines = lines.map((p) => {
+      const { volume, unit } = quantityFor(p.slug);
+      return `- ${p.h1}: ${volume ? `${volume} ${unit}` : "quantity not given"}`;
+    });
+    if (other) {
+      productLines.push(
+        `- ${other}: ${otherVolume ? `${otherVolume} ${volumeUnit}` : "quantity not given"}`
+      );
+    }
+    const subject = `[RFQ${wantsSample ? " + sample" : ""}] ${field("company") || field("name")} — ${products} — ${country}`;
     const body = [
-      `Company / organisation: ${data.get("company") || "—"}`,
-      `Contact name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
+      `Company / organisation: ${field("company") || "—"}`,
+      `Contact name: ${field("name")}`,
+      `Email: ${field("email")}`,
+      `Phone / WhatsApp: ${field("phone") || "—"}`,
       `Destination country: ${country}`,
       "",
-      `Product(s) of interest: ${products}`,
-      `Target volume: ${data.get("volume") || "—"} ${volumeUnit}`,
+      "Products and quantities:",
+      ...productLines,
+      "",
+      `Sample wanted first: ${wantsSample ? "Yes" : "No"}`,
       `Timeline: ${timeline}`,
-      `End use / application: ${data.get("application") || "—"}`,
+      `End use / application: ${field("application") || "—"}`,
       "",
       "Additional specs or notes:",
-      `${data.get("notes") || "—"}`,
+      `${field("notes") || "—"}`,
     ].join("\n");
     send(
-      { subject, body, name: String(data.get("name") ?? ""), email: String(data.get("email") ?? "") },
+      { subject, body, name: field("name"), email: field("email"), phone: field("phone") },
       e.currentTarget
     ).then((result) => {
       // Empty the list only once the enquiry has actually gone.
-      if (result === "sent") clearBasket();
+      if (result !== "sent") return;
+      clearBasket();
+      setLinkedSlug(null);
+      setQuantities({});
+      setProduct("");
+      setCountry("");
+      setWantsSample(false);
     });
   }
 
@@ -92,53 +137,84 @@ export default function RfqForm() {
 
         <label className="block sm:col-span-1">
           <span className="text-sm font-medium text-ink-2">Your name *</span>
-          <input required name="name" className={inputClass} />
+          <input required name="name" autoComplete="name" pattern={NOT_BLANK} title="Please enter your name" className={inputClass} />
         </label>
 
         <label className="block sm:col-span-1">
           <span className="text-sm font-medium text-ink-2">Email *</span>
-          <input required type="email" name="email" className={inputClass} />
+          <input required type="email" name="email" autoComplete="email" className={inputClass} />
         </label>
 
         <label className="block sm:col-span-1">
-          <span className="text-sm font-medium text-ink-2">Destination country</span>
-          <select value={country} onChange={(e) => setCountry(e.target.value)} className={inputClass}>
+          <span className="text-sm font-medium text-ink-2">Phone / WhatsApp</span>
+          <input type="tel" name="phone" autoComplete="tel" className={inputClass} placeholder="Optional, with country code" />
+        </label>
+
+        <label className="block sm:col-span-2">
+          <span className="text-sm font-medium text-ink-2">Destination country *</span>
+          <select required value={country} onChange={(e) => setCountry(e.target.value)} className={inputClass}>
+            <option value="" disabled>
+              Select a country
+            </option>
             {countries.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
         </label>
 
-        {basket.length > 0 && (
+        {lines.length > 0 && (
           <div className="sm:col-span-2">
             <span className="text-sm font-medium text-ink-2">Your quote list</span>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {basket.map((p) => (
-                <li
-                  key={p.slug}
-                  className="flex items-center gap-2 rounded-full border border-leaf/60 bg-leaf/10 py-1 pl-3 pr-1.5 text-sm text-ink"
-                >
-                  {p.h1}
-                  <button
-                    type="button"
-                    onClick={() => removeFromBasket(p.slug)}
-                    aria-label={`Remove ${p.h1}`}
-                    className="rounded-full px-1.5 text-ink-3 hover:text-ink"
-                  >
-                    ×
-                  </button>
-                </li>
-              ))}
+            <ul className="mt-2 divide-y divide-line rounded-lg border border-line">
+              {lines.map((p) => {
+                const { volume, unit } = quantityFor(p.slug);
+                return (
+                  <li key={p.slug} className="flex flex-wrap items-center gap-3 px-4 py-3">
+                    <span className="min-w-0 flex-1 basis-full text-sm text-ink sm:basis-0">{p.h1}</span>
+                    <input
+                      type="number"
+                      min="0"
+                      step="any"
+                      inputMode="decimal"
+                      value={volume}
+                      onChange={(e) => setQuantity(p.slug, { volume: e.target.value })}
+                      aria-label={`Quantity of ${p.h1}`}
+                      placeholder="Quantity"
+                      className={`${lineInputClass} w-28`}
+                    />
+                    <select
+                      value={unit}
+                      onChange={(e) => setQuantity(p.slug, { unit: e.target.value })}
+                      aria-label={`Unit for ${p.h1}`}
+                      className={`${lineInputClass} min-w-0 flex-1 sm:flex-none`}
+                    >
+                      {volumeUnits.map((u) => (
+                        <option key={u}>{u}</option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => removeLine(p.slug)}
+                      aria-label={`Remove ${p.h1}`}
+                      className="rounded-full px-2 py-1 text-ink-3 hover:text-ink"
+                    >
+                      ×
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         )}
 
         <label className="block sm:col-span-2">
           <span className="text-sm font-medium text-ink-2">
-            {basket.length > 0 ? "Anything else?" : "Product(s) of interest *"}
+            {lines.length > 0 ? "Anything else?" : "Product(s) of interest *"}
           </span>
           <input
-            required={basket.length === 0}
+            required={lines.length === 0}
+            pattern={NOT_BLANK}
+            title="Please name the product you need"
             name="product"
             value={product}
             onChange={(e) => setProduct(e.target.value)}
@@ -147,18 +223,36 @@ export default function RfqForm() {
           />
         </label>
 
-        <label className="block sm:col-span-1">
-          <span className="text-sm font-medium text-ink-2">Target volume</span>
-          <input name="volume" className={inputClass} placeholder="e.g. 500" />
-        </label>
+        {/* With products listed above, this pair only belongs to the extra item. */}
+        {(lines.length === 0 || product.trim() !== "") && (
+          <>
+            <label className="block sm:col-span-1">
+              <span className="text-sm font-medium text-ink-2">Quantity</span>
+              <input type="number" min="0" step="any" inputMode="decimal" name="volume" className={inputClass} placeholder="e.g. 500" />
+            </label>
 
-        <label className="block sm:col-span-1">
-          <span className="text-sm font-medium text-ink-2">Unit</span>
-          <select value={volumeUnit} onChange={(e) => setVolumeUnit(e.target.value)} className={inputClass}>
-            {volumeUnits.map((u) => (
-              <option key={u}>{u}</option>
-            ))}
-          </select>
+            <label className="block sm:col-span-1">
+              <span className="text-sm font-medium text-ink-2">Unit</span>
+              <select value={volumeUnit} onChange={(e) => setVolumeUnit(e.target.value)} className={inputClass}>
+                {volumeUnits.map((u) => (
+                  <option key={u}>{u}</option>
+                ))}
+              </select>
+            </label>
+          </>
+        )}
+
+        <label className="flex items-start gap-3 sm:col-span-2">
+          <input
+            type="checkbox"
+            checked={wantsSample}
+            onChange={(e) => setWantsSample(e.target.checked)}
+            className="mt-1 h-4 w-4 shrink-0 accent-marigold"
+          />
+          <span className="text-sm text-ink-2">
+            <span className="font-medium">I&apos;d like a sample first.</span>{" "}
+            We&apos;ll confirm availability and any cost in our reply.
+          </span>
         </label>
 
         <label className="block sm:col-span-2">

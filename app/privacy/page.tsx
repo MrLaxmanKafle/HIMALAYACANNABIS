@@ -51,7 +51,11 @@ const sections = [
   },
   {
     h: "What we collect",
-    body: "This website does not use cookies, analytics trackers, or advertising pixels, and it has no user accounts. The only personal information we receive is what you choose to send us — for example, your name, email address, organisation, and message when you contact us by email or through the inquiry form (which composes an email in your own mail client; nothing is submitted through the website itself).",
+    body: `This website does not use cookies, analytics trackers, or advertising pixels, and it has no user accounts. The only personal information we receive is what you choose to send us — for example, your name, email address, phone or WhatsApp number, organisation, and message when you contact us by email or through an inquiry form. ${
+      company.formsAccessKey
+        ? "Forms are delivered to our inbox by Web3Forms, a form-delivery service."
+        : "The forms compose an email in your own mail client; nothing is submitted through the website itself."
+    }`,
   },
   {
     h: "How we use it",

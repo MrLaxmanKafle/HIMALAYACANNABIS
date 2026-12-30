@@ -37,13 +37,14 @@ export default function InvestorInterestForm() {
       `Name: ${data.get("name")}`,
       `Organisation: ${data.get("organisation") || "—"}`,
       `Email: ${data.get("email")}`,
+      `Phone / WhatsApp: ${data.get("phone") || "—"}`,
       `Investor type: ${investorType}`,
       `Indicative range of interest: ${range}`,
       "",
       `${data.get("message")}`,
     ].join("\n");
     send(
-      { subject, body, name: String(data.get("name") ?? ""), email: String(data.get("email") ?? "") },
+      { subject, body, name: String(data.get("name") ?? ""), email: String(data.get("email") ?? ""), phone: String(data.get("phone") ?? "").trim() },
       e.currentTarget
     );
   }
@@ -70,7 +71,12 @@ export default function InvestorInterestForm() {
 
         <label className="block">
           <span className="text-sm font-medium text-ink-2">Email *</span>
-          <input required type="email" name="email" className={inputClass} />
+          <input required type="email" name="email" autoComplete="email" className={inputClass} />
+        </label>
+
+        <label className="block">
+          <span className="text-sm font-medium text-ink-2">Phone / WhatsApp</span>
+          <input type="tel" name="phone" autoComplete="tel" className={inputClass} placeholder="Optional, with country code" />
         </label>
 
         <label className="block">
